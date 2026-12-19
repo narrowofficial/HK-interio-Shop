@@ -1,1014 +1,1256 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Golden Plaza | Luxury Stay & Banquet</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --gold: #D4AF37;
-            --gold-hover: #b5952f;
-            --dark: #0f0f0f;
-            --dark-card: #1a1a1a;
-            --text-gray: #cccccc;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--dark);
-            color: #ffffff;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, .brand-font {
-            font-family: 'Cinzel', serif;
-        }
-
-        /* Navbar */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(15, 15, 15, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-        }
-
-        .logo {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--gold);
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
-
-        .logo span {
-            color: #fff;
-            font-size: 0.75rem;
-            display: block;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 300;
-            letter-spacing: 3px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--gold);
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.5rem;
-            color: var(--gold);
-            cursor: pointer;
-        }
-
-        .btn-gold {
-            background: var(--gold);
-            color: #000;
-            padding: 10px 22px;
-            border: none;
-            border-radius: 4px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            transition: 0.3s;
-            font-size: 0.9rem;
-        }
-
-        .btn-gold:hover {
-            background: var(--gold-hover);
-            transform: translateY(-2px);
-        }
-
-        /* Dynamic Hero Slider */
-        .hero-slider {
-            position: relative;
-            height: 92vh;
-            margin-top: 65px;
-            overflow: hidden;
-        }
-
-        .slide {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            opacity: 0;
-            transform: scale(1.05);
-            transition: opacity 1s ease-in-out, transform 6s ease-out;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 20px;
-        }
-
-        .slide.active {
-            opacity: 1;
-            transform: scale(1);
-            z-index: 1;
-        }
-
-        .slide::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75));
-            z-index: -1;
-        }
-
-        .hero-subtitle {
-            color: var(--gold);
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            margin-bottom: 10px;
-        }
-
-        .slide h1 {
-            font-size: 2.8rem;
-            margin-bottom: 15px;
-            line-height: 1.2;
-        }
-
-        .slide p {
-            max-width: 620px;
-            color: var(--text-gray);
-            margin-bottom: 30px;
-        }
-
-        .slider-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0,0,0,0.5);
-            color: var(--gold);
-            border: 1px solid var(--gold);
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            cursor: pointer;
-            z-index: 5;
-            font-size: 1.1rem;
-            transition: 0.3s;
-        }
-
-        .slider-arrow:hover {
-            background: var(--gold);
-            color: #000;
-        }
-
-        .prev-slide { left: 20px; }
-        .next-slide { right: 20px; }
-
-        /* Quick Booking Bar */
-        .booking-bar {
-            background: var(--dark-card);
-            max-width: 1050px;
-            margin: -45px auto 50px;
-            padding: 25px;
-            border-radius: 8px;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-            position: relative;
-            z-index: 10;
-            box-shadow: 0 12px 35px rgba(0,0,0,0.6);
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--gold);
-            margin-bottom: 5px;
-        }
-
-        .input-group input, .input-group select {
-            width: 100%;
-            padding: 10px;
-            background: #262626;
-            border: 1px solid #444;
-            color: #fff;
-            border-radius: 4px;
-            outline: none;
-        }
-
-        /* Section Common */
-        section {
-            padding: 75px 5%;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .section-title h2 {
-            font-size: 2.2rem;
-            color: var(--gold);
-            margin-bottom: 10px;
-        }
-
-        .section-title p {
-            color: var(--text-gray);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Scroll Reveal Animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.7s ease-out;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Rooms Grid with Mini Photo Carousel */
-        .rooms-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .room-card {
-            background: var(--dark-card);
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #2e2e2e;
-            transition: 0.3s;
-        }
-
-        .room-card:hover {
-            border-color: var(--gold);
-            transform: translateY(-6px);
-        }
-
-        .room-img-box {
-            position: relative;
-            height: 230px;
-            overflow: hidden;
-        }
-
-        .room-img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: 0.4s ease;
-        }
-
-        .room-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0,0,0,0.65);
-            color: #fff;
-            border: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 0.85rem;
-        }
-
-        .room-nav:hover { background: var(--gold); color: #000; }
-        .room-prev { left: 10px; }
-        .room-next { right: 10px; }
-
-        .photo-badge {
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            background: rgba(0,0,0,0.75);
-            color: var(--gold);
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-        }
-
-        .room-info {
-            padding: 20px;
-        }
-
-        .room-price {
-            color: var(--gold);
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin: 8px 0;
-        }
-
-        .room-price span {
-            font-size: 0.8rem;
-            color: var(--text-gray);
-            font-weight: 300;
-        }
-
-        .room-features {
-            display: flex;
-            gap: 15px;
-            font-size: 0.85rem;
-            color: var(--text-gray);
-            margin: 15px 0;
-            border-top: 1px solid #333;
-            padding-top: 12px;
-        }
-
-        /* Filterable Gallery */
-        .gallery-filters {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 30px;
-        }
-
-        .filter-btn {
-            background: transparent;
-            border: 1px solid var(--gold);
-            color: #fff;
-            padding: 7px 18px;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: 0.3s;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--gold);
-            color: #000;
-            font-weight: 600;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: 8px;
-            height: 220px;
-            cursor: pointer;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: 0.4s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.08);
-        }
-
-        .gallery-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(0,0,0,0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: 0.3s;
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        .gallery-overlay i {
-            color: var(--gold);
-            font-size: 1.8rem;
-        }
-
-        /* Lightbox Popup */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.92);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .lightbox img {
-            max-width: 90%;
-            max-height: 85vh;
-            border: 2px solid var(--gold);
-            border-radius: 6px;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 25px;
-            right: 30px;
-            color: #fff;
-            font-size: 2rem;
-            cursor: pointer;
-        }
-
-        /* Booking Modal Popup */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.85);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-
-        .modal-content {
-            background: var(--dark-card);
-            border: 1px solid var(--gold);
-            padding: 30px;
-            border-radius: 10px;
-            width: 100%;
-            max-width: 450px;
-            position: relative;
-            animation: popIn 0.3s ease;
-        }
-
-        @keyframes popIn {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            color: #aaa;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        .modal-content h3 {
-            color: var(--gold);
-            margin-bottom: 15px;
-        }
-
-        .modal-content .input-group {
-            margin-bottom: 12px;
-        }
-
-        /* Amenities */
-        .amenities-bg { background: #141414; }
-        .amenities-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .amenity-box {
-            background: var(--dark-card);
-            padding: 30px 20px;
-            text-align: center;
-            border-radius: 8px;
-            border: 1px solid #2a2a2a;
-            transition: 0.3s;
-        }
-
-        .amenity-box:hover {
-            border-color: var(--gold);
-            transform: translateY(-4px);
-        }
-
-        .amenity-box i {
-            font-size: 2.2rem;
-            color: var(--gold);
-            margin-bottom: 15px;
-        }
-
-        /* Footer */
-        footer {
-            background: #080808;
-            padding: 50px 5% 20px;
-            border-top: 1px solid rgba(212, 175, 55, 0.3);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto 30px;
-        }
-
-        .footer-col h3 { color: var(--gold); margin-bottom: 15px; }
-        .footer-col p, .footer-col a {
-            color: var(--text-gray);
-            font-size: 0.9rem;
-            text-decoration: none;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid #222;
-            font-size: 0.85rem;
-            color: #888;
-        }
-
-        /* Floating WhatsApp */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #25D366;
-            color: #fff;
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            z-index: 1000;
-            text-decoration: none;
-        }
-
-        @media (max-width: 768px) {
-            .menu-toggle { display: block; }
-            .nav-links {
-                position: absolute;
-                top: 68px;
-                left: 0;
-                width: 100%;
-                background: #141414;
-                flex-direction: column;
-                padding: 20px;
-                gap: 15px;
-                display: none;
-                border-bottom: 1px solid var(--gold);
-            }
-            .nav-links.show { display: flex; }
-            .slide h1 { font-size: 2rem; }
-            .booking-bar { margin: -30px 15px 40px; }
-            .slider-arrow { width: 35px; height: 35px; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>hk interio – Furniture & Home Decor</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700;1,800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- Firebase Compat SDK (v10) - Free Tier Realtime Database -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <style>
+    :root {
+      --primary: #FFA700;
+      --primary-dark: #E69500;
+      --dark: #1E272E;
+      --bg: #F1F3F6;
+      --white: #FFFFFF;
+      --green: #26A541;
+      --red: #E53935;
+      --text: #212121;
+      --muted: #666666;
+      --border: #E0E0E0;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    body[data-theme="yellow"]  { --primary: #FFA700; --primary-dark: #E69500; --dark: #1E272E; }
+    body[data-theme="crimson"] { --primary: #8B0000; --primary-dark: #6B0000; --dark: #FFFFFF; }
+    body[data-theme="emerald"] { --primary: #0F766E; --primary-dark: #0D5E58; --dark: #FFFFFF; }
+    body[data-theme="blue"]    { --primary: #1D4ED8; --primary-dark: #1E40AF; --dark: #FFFFFF; }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 62px;
+      overflow-x: hidden;
+    }
+
+    /* ================= HEADER ================= */
+    .app-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .header-top {
+      display: grid; grid-template-columns: 44px 1fr 44px;
+      align-items: center; height: 54px; padding: 0 10px;
+    }
+    .icon-btn {
+      background: transparent; border: none; color: var(--dark);
+      font-size: 20px; width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative;
+    }
+    .brand-logo {
+      text-align: center; font-family: 'Poppins', sans-serif;
+      font-size: 26px; font-weight: 800; color: var(--dark);
+      letter-spacing: -0.5px; text-shadow: 0 2px 3px rgba(0,0,0,0.22);
+      user-select: none; line-height: 1;
+    }
+    .cart-badge {
+      position: absolute; top: 3px; right: 2px;
+      background: #1E272E; color: #FFA700;
+      font-size: 10px; font-weight: 700; min-width: 17px; height: 17px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0 4px;
+    }
+    .search-wrap { padding: 0 12px 10px; }
+    .search-box {
+      display: flex; align-items: center; background: var(--white);
+      border-radius: 8px; padding: 0 12px; height: 40px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .search-box i { color: var(--muted); font-size: 15px; }
+    .search-box input {
+      border: none; outline: none; width: 100%; padding: 0 10px;
+      font-size: 14px; color: var(--text); font-family: inherit;
+    }
+    .search-box .clear-btn { display: none; cursor: pointer; color: var(--muted); }
+
+    /* ================= CATEGORY STRIP ================= */
+    .categories-strip {
+      background: var(--white); display: flex; overflow-x: auto; gap: 14px;
+      padding: 12px; box-shadow: var(--shadow); scrollbar-width: none;
+    }
+    .categories-strip::-webkit-scrollbar { display: none; }
+    .cat-item { display: flex; flex-direction: column; align-items: center; min-width: 64px; cursor: pointer; flex-shrink: 0; }
+    .cat-icon {
+      width: 50px; height: 50px; border-radius: 50%; background: #FFF6E0;
+      border: 2px solid transparent; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: #1E272E; margin-bottom: 5px; transition: 0.2s;
+    }
+    .cat-item.active .cat-icon { background: var(--primary); border-color: var(--dark); color: var(--dark); transform: scale(1.05); }
+    .cat-name { font-size: 11px; font-weight: 600; color: var(--text); text-align: center; white-space: nowrap; }
+
+    /* ================= HERO SLIDER ================= */
+    .banner-section { padding: 10px 10px 4px; }
+    .slider-container { position: relative; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); background: #1E272E; }
+    .slides { display: flex; transition: transform 0.45s ease; }
+    .slide {
+      min-width: 100%; height: 165px; position: relative; display: flex; align-items: center;
+      padding: 18px; color: var(--white); background-size: cover; background-position: center;
+    }
+    .slide::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,39,46,0.92) 0%, rgba(30,39,46,0.45) 100%); }
+    .slide-content { position: relative; z-index: 1; max-width: 72%; }
+    .slide-tag {
+      display: inline-block; background: var(--primary); color: var(--dark);
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .slide h2 { font-size: 20px; font-weight: 800; line-height: 1.2; margin-bottom: 5px; }
+    .slide p { font-size: 12px; opacity: 0.9; margin-bottom: 10px; }
+    .slide-btn { background: var(--primary); color: var(--dark); border: none; padding: 6px 14px; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; transition: 0.25s; }
+    .dot.active { width: 18px; border-radius: 4px; background: var(--primary); }
+
+    /* ================= FLASH SALE BAR ================= */
+    .flash-bar {
+      margin: 10px; background: linear-gradient(90deg, #1E272E 0%, #2C3A47 100%);
+      color: var(--white); border-radius: 10px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow);
+    }
+    .flash-left { display: flex; align-items: center; gap: 10px; }
+    .flash-left i { color: #FFA700; font-size: 20px; }
+    .flash-title { font-size: 14px; font-weight: 700; }
+    .flash-sub { font-size: 11px; color: #CCCCCC; }
+    .timer { display: flex; gap: 4px; align-items: center; font-weight: 700; font-size: 13px; }
+    .timer span { background: #FFA700; color: #1E272E; padding: 4px 6px; border-radius: 4px; min-width: 28px; text-align: center; }
+
+    /* ================= SECTION HEADER & PRODUCT GRID ================= */
+    .section-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px; }
+    .section-header h3 { font-size: 16px; font-weight: 700; color: #1E272E; }
+    .count-badge { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 10px 16px; }
+    @media (min-width: 640px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 960px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .product-card {
+      background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; position: relative; cursor: pointer;
+    }
+    .card-img-wrap { position: relative; width: 100%; aspect-ratio: 1 / 0.92; background: #F8F8F8; overflow: hidden; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .discount-pill {
+      position: absolute; top: 8px; left: 8px; background: var(--green); color: var(--white);
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+    }
+    .wish-btn {
+      position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%;
+      border: none; background: rgba(255,255,255,0.92); color: #999;
+      display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer;
+    }
+    .wish-btn.active { color: var(--red); }
+    .card-body { padding: 9px; display: flex; flex-direction: column; flex: 1; }
+    .card-brand { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
+    .card-title {
+      font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      margin-bottom: 5px; min-height: 34px;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .price-now { font-size: 15px; font-weight: 800; color: #1E272E; }
+    .price-old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
+    .add-btn {
+      margin-top: auto; width: 100%; border: none; background: var(--primary); color: var(--dark);
+      font-weight: 700; font-size: 12px; padding: 8px; border-radius: 6px; cursor: pointer;
+    }
+
+    /* ================= FLIPKART-STYLE FULL PRODUCT PAGE ================= */
+    .product-page {
+      position: fixed; inset: 0; background: #F1F3F6; z-index: 1800;
+      display: none; flex-direction: column; overflow-y: auto; padding-bottom: 24px;
+    }
+    .product-page.open { display: flex; }
+    .pdp-header {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--primary); color: var(--dark);
+      height: 54px; padding: 0 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .pdp-header-title {
+      font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 65%;
+    }
+    .pdp-hero-img { width: 100%; max-height: 330px; object-fit: cover; background: #FFFFFF; }
+    .pdp-card { background: #FFFFFF; padding: 16px; margin-bottom: 8px; }
+    .pdp-brand { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .pdp-title { font-size: 20px; font-weight: 800; color: #1E272E; margin: 4px 0 8px; line-height: 1.3; }
+    .pdp-price { font-size: 24px; font-weight: 800; color: #1E272E; }
+    .pdp-old-price { font-size: 14px; color: var(--muted); text-decoration: line-through; margin-left: 8px; }
+    .pdp-off { font-size: 13px; font-weight: 700; color: var(--green); margin-left: 8px; }
+    .pdp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .pdp-section-title { font-size: 15px; font-weight: 800; color: #1E272E; margin-bottom: 8px; }
+    .pdp-text { font-size: 14px; color: #333; line-height: 1.6; white-space: pre-line; }
+    .pdp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pdp-chip { background: #FFF6E0; color: #1E272E; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; }
+    .suggested-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px 16px; }
+
+    /* ================= QUICK CALL / WHATSAPP ================= */
+    .quick-action-bar {
+      background: var(--white); padding: 16px 14px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-top: 1px solid var(--border);
+    }
+    .pill-cta {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 16px; border-radius: 50px; font-size: 15px; font-weight: 700;
+      text-decoration: none; color: var(--white); box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    .pill-call { background: #1E272E; }
+    .pill-wa { background: #168049; }
+
+    /* ================= CONTACT US / YELLOW FOOTER ================= */
+    .contact-footer { background: var(--primary); color: var(--dark); padding: 32px 20px 28px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .footer-logo-badge {
+      width: 54px; height: 54px; border-radius: 50%; background: var(--dark); color: var(--primary);
+      display: flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif;
+      font-size: 20px; font-weight: 800; flex-shrink: 0;
+    }
+    .footer-brand-text h2 { font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 800; line-height: 1; color: var(--dark); }
+    .footer-brand-text span { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--dark); margin-top: 4px; }
+    .footer-desc { font-size: 14px; line-height: 1.55; opacity: 0.92; margin-bottom: 18px; font-weight: 500; }
+    .social-row { display: flex; gap: 12px; margin-bottom: 28px; }
+    .social-circle {
+      width: 44px; height: 44px; border-radius: 50%; border: 1.8px solid var(--dark);
+      background: rgba(0,0,0,0.06); color: var(--dark); display: flex; align-items: center;
+      justify-content: center; font-size: 18px; text-decoration: none;
+    }
+    .footer-links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+    .footer-col h4, .footer-contact-list h4 { font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 11px; }
+    .footer-col a { text-decoration: none; color: var(--dark); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .contact-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; text-decoration: none; color: var(--dark); font-size: 14px; font-weight: 600; }
+    .contact-item i { font-size: 16px; margin-top: 2px; width: 20px; text-align: center; }
+
+    .admin-pill-wrap { text-align: center; margin: 22px 0 18px; }
+    .admin-login-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 24px; border-radius: 50px;
+      border: 1.6px solid var(--dark); background: rgba(0,0,0,0.08);
+      color: var(--dark); font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .footer-bottom { border-top: 1px solid rgba(0,0,0,0.2); padding-top: 16px; text-align: center; font-size: 12px; font-weight: 600; opacity: 0.9; }
+
+    /* ================= BOTTOM NAVIGATION ================= */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background: var(--white);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center;
+      z-index: 999; box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+    }
+    .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; flex: 1; height: 100%; }
+    .nav-item i { font-size: 18px; margin-bottom: 3px; }
+    .nav-item.active { color: #1E272E; }
+    .nav-item.active i { color: #E69500; }
+
+    /* ================= 4-SECOND DISCOUNT POPUP (No Badge) ================= */
+    .popup-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2000;
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .popup-backdrop.show { display: flex; }
+    .offer-popup {
+      background: #FFFFFF; border-radius: 18px; max-width: 370px; width: 100%;
+      padding: 26px 20px 22px; position: relative; text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35); border-top: 6px solid #FFA700;
+      animation: popIn 0.35s ease;
+    }
+    @keyframes popIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .popup-close {
+      position: absolute; top: 10px; right: 12px; width: 32px; height: 32px;
+      border-radius: 50%; border: none; background: #F1F3F6; color: #1E272E;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .offer-popup h2 { font-family: 'Poppins', sans-serif; font-size: 22px; color: #1E272E; line-height: 1.25; margin-bottom: 6px; }
+    .offer-popup p { font-size: 13px; color: #666; margin-bottom: 16px; }
+    .popup-input {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #E0E0E0; border-radius: 10px;
+      font-size: 14px; margin-bottom: 10px; font-family: inherit; outline: none;
+    }
+    .popup-input:focus { border-color: #FFA700; }
+
+    .shine-btn {
+      position: relative; overflow: hidden; width: 100%; padding: 13px; border: none;
+      border-radius: 10px; background: linear-gradient(90deg, #FFA700, #FFB833, #FFA700);
+      color: #1E272E; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 4px;
+      box-shadow: 0 4px 14px rgba(255,167,0,0.45);
+    }
+    .shine-btn::after {
+      content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.75), transparent);
+      animation: shineSweep 2s infinite;
+    }
+    @keyframes shineSweep { 0% { left: -100%; } 60%, 100% { left: 160%; } }
+
+    /* ================= ADMIN LOGIN SCREEN (Watermark + Stylish Font + Clean) ================= */
+    .admin-login-screen {
+      position: fixed; inset: 0; background: var(--primary); z-index: 2500;
+      display: none; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
+    }
+    .admin-login-screen::before {
+      content: "hk interio";
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-weight: 800; font-size: 76px;
+      color: rgba(30, 39, 46, 0.09);
+      transform: rotate(-18deg);
+      pointer-events: none; user-select: none;
+    }
+    .admin-login-screen.show { display: flex; }
+    .login-card {
+      position: relative; z-index: 1;
+      background: #FFFFFF; width: 100%; max-width: 390px; border-radius: 22px;
+      padding: 32px 24px 26px; text-align: center; box-shadow: 0 18px 45px rgba(0,0,0,0.28);
+    }
+    .login-logo-circle {
+      width: 82px; height: 82px; border-radius: 50%; background: #1E272E; color: #FFA700;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+      font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 800;
+      border: 4px solid #FFA700;
+    }
+    .login-sub-brand { font-size: 13px; font-weight: 700; color: #8B5A00; margin-bottom: 4px; }
+    .login-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-weight: 800;
+      font-size: 34px; color: #1E272E; margin-bottom: 20px;
+    }
+    .login-field { text-align: left; margin-bottom: 15px; }
+    .login-field label { display: block; font-size: 13px; font-weight: 700; color: #1E272E; margin-bottom: 6px; }
+    .pw-wrap { position: relative; }
+    .login-field input {
+      width: 100%; padding: 13px 14px; border: 1.5px solid #D8D8D8; border-radius: 10px;
+      font-size: 15px; outline: none; font-family: inherit;
+    }
+    .pw-toggle {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; font-size: 17px; color: #555; cursor: pointer;
+    }
+    .login-submit-btn {
+      width: 100%; padding: 14px; border: none; border-radius: 10px;
+      background: #1E272E; color: #FFA700; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 6px;
+    }
+    .back-site-btn {
+      display: inline-block; margin-top: 18px; background: transparent; border: none;
+      color: #1E272E; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .login-error { color: var(--red); font-size: 13px; font-weight: 600; margin-top: 10px; display: none; }
+
+    /* ================= ADMIN DASHBOARD ================= */
+    .admin-dashboard {
+      position: fixed; inset: 0; background: #F1F3F6; z-index: 2600;
+      display: none; flex-direction: column;
+    }
+    .admin-dashboard.show { display: flex; }
+    .admin-topbar {
+      background: #1E272E; color: #FFA700; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .admin-topbar h2 { font-size: 17px; font-weight: 800; }
+    .admin-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-tab {
+      padding: 12px 6px; text-align: center; font-size: 13px; font-weight: 700;
+      color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer;
+    }
+    .admin-tab.active { color: #1E272E; border-bottom-color: #FFA700; }
+    .admin-body { flex: 1; overflow-y: auto; padding: 14px; }
+    .admin-card { background: #FFFFFF; border-radius: 12px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .admin-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 12px; color: #1E272E; }
+    .admin-input, .admin-select, .admin-textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid #E0E0E0; border-radius: 8px;
+      font-size: 14px; margin-bottom: 10px; font-family: inherit; outline: none;
+    }
+    .admin-textarea { min-height: 78px; resize: vertical; }
+    .admin-prod-item {
+      display: flex; gap: 10px; padding: 10px; border: 1px solid #EAEAEA; border-radius: 10px;
+      margin-bottom: 10px; align-items: center;
+    }
+    .admin-prod-item img { width: 58px; height: 58px; object-fit: cover; border-radius: 6px; }
+    .admin-prod-meta { flex: 1; min-width: 0; }
+    .admin-prod-meta b { font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-prod-meta span { font-size: 12px; color: var(--muted); }
+
+    /* Plain black text Edit & Delete buttons (no rectangle bg) */
+    .plain-action-btn {
+      background: transparent; border: none; padding: 4px 6px;
+      font-size: 13px; font-weight: 700; color: #1E272E; cursor: pointer;
+    }
+    .plain-action-btn:hover { text-decoration: underline; }
+
+    .lead-card {
+      border: 1px solid #EAEAEA; border-left: 4px solid #FFA700; border-radius: 8px;
+      padding: 12px; margin-bottom: 10px; background: #FFFDF8;
+    }
+    .lead-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .lead-meta { font-size: 12px; color: #555; margin-bottom: 6px; }
+
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .theme-option {
+      padding: 16px; border-radius: 12px; color: #FFF; font-weight: 800; font-size: 14px;
+      text-align: center; cursor: pointer; border: 3px solid transparent;
+    }
+
+    /* ================= CART DRAWER ================= */
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1850; display: none; }
+    .overlay.show { display: block; }
+    .cart-drawer {
+      position: fixed; top: 0; right: -100%; width: 100%; max-width: 390px; height: 100vh;
+      background: var(--bg); z-index: 1900; display: flex; flex-direction: column; transition: right 0.3s ease;
+    }
+    .cart-drawer.open { right: 0; }
+    .drawer-header { background: var(--primary); color: var(--dark); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 17px; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 10px; }
+    .cart-item { background: var(--white); border-radius: 10px; padding: 10px; display: flex; gap: 10px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .cart-item img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; }
+    .cart-item-actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid #DDD; border-radius: 5px; }
+    .qty-box button { width: 26px; height: 26px; border: none; background: #F5F5F5; font-weight: 700; cursor: pointer; }
+    .qty-box span { padding: 0 9px; font-size: 13px; font-weight: 700; }
+
+    /* Plain black Remove text (no red bg/color) */
+    .remove-plain-btn {
+      background: transparent; border: none; color: #1E272E;
+      font-size: 13px; font-weight: 700; cursor: pointer; padding: 2px 4px;
+    }
+    .remove-plain-btn:hover { text-decoration: underline; }
+
+    .cart-footer { background: var(--white); padding: 14px; border-top: 1px solid var(--border); }
+    .wa-btn { width: 100%; background: #25D366; color: var(--white); border: none; padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+    .btn-dark { background: #1E272E; color: #FFF; border: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: var(--dark); border: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+    .toast {
+      position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #1E272E; color: #FFF; padding: 10px 18px; border-radius: 25px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 3000; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
 </head>
-<body>
+<body data-theme="yellow">
 
-    <!-- Navbar -->
-    <header>
-        <a href="#" class="logo">GOLDEN PLAZA <span>LUXURY HOTEL</span></a>
-        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home" onclick="toggleMenu()">Home</a></li>
-            <li><a href="#rooms" onclick="toggleMenu()">Rooms</a></li>
-            <li><a href="#amenities" onclick="toggleMenu()">Facilities</a></li>
-            <li><a href="#gallery" onclick="toggleMenu()">Gallery</a></li>
-            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+  <!-- ================= APP HEADER ================= -->
+  <header class="app-header">
+    <div class="header-top">
+      <button class="icon-btn" onclick="scrollToContact()"><i class="fa-solid fa-bars"></i></button>
+      <div class="brand-logo">hk interio</div>
+      <button class="icon-btn" onclick="openCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge" id="headerCartCount">0</span>
+      </button>
+    </div>
+    <div class="search-wrap">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search sofa, bed, dining, wardrobe..." oninput="handleSearch()" />
+        <i class="fa-solid fa-xmark clear-btn" id="clearSearchBtn" onclick="clearSearch()"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CATEGORIES ================= -->
+  <section class="categories-strip" id="categoryStrip"></section>
+
+  <!-- ================= HERO SLIDER ================= -->
+  <section class="banner-section">
+    <div class="slider-container">
+      <div class="slides" id="heroSlides">
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80')">
+          <div class="slide-content">
+            <span class="slide-tag">Grand Sale</span>
+            <h2>Luxury Sofas Up to 50% Off</h2>
+            <p>Teak wood frames & premium velvet finish.</p>
+            <button class="slide-btn" onclick="filterByCategory('Sofa')">Shop Sofas</button>
+          </div>
+        </div>
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80')">
+          <div class="slide-content">
+            <span class="slide-tag">New Arrival</span>
+            <h2>King Size Storage Beds</h2>
+            <p>Modern bedroom furniture built to last.</p>
+            <button class="slide-btn" onclick="filterByCategory('Beds')">Explore Beds</button>
+          </div>
+        </div>
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=80')">
+          <div class="slide-content">
+            <span class="slide-tag">Best Seller</span>
+            <h2>6-Seater Dining Sets</h2>
+            <p>Upgrade your family dining experience.</p>
+            <button class="slide-btn" onclick="filterByCategory('Dining')">View Deals</button>
+          </div>
+        </div>
+      </div>
+      <div class="dots" id="sliderDots"></div>
+    </div>
+  </section>
+
+  <!-- ================= FLASH SALE ================= -->
+  <section class="flash-bar">
+    <div class="flash-left">
+      <i class="fa-solid fa-bolt"></i>
+      <div>
+        <div class="flash-title">Deal of the Day</div>
+        <div class="flash-sub">Flat 10% off on all furniture</div>
+      </div>
+    </div>
+    <div class="timer"><span id="hrs">04</span>:<span id="mins">28</span>:<span id="secs">59</span></div>
+  </section>
+
+  <!-- ================= PRODUCTS ================= -->
+  <div class="section-header">
+    <h3 id="sectionTitle">Trending Furniture</h3>
+    <span class="count-badge" id="productCount">0 items</span>
+  </div>
+  <main class="product-grid" id="productGrid"></main>
+
+  <!-- ================= QUICK CALL & WHATSAPP ================= -->
+  <section class="quick-action-bar">
+    <a href="tel:+919709555394" class="pill-cta pill-call"><i class="fa-solid fa-phone"></i> Call</a>
+    <a href="https://wa.me/919709555394?text=Hi%20hk%20interio%2C%20mujhe%20furniture%20ke%20baare%20mein%20jankari%20chahiye." target="_blank" class="pill-cta pill-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+  </section>
+
+  <!-- ================= CONTACT US / YELLOW FOOTER ================= -->
+  <footer class="contact-footer" id="contactSection">
+    <div class="footer-brand">
+      <div class="footer-logo-badge">hk</div>
+      <div class="footer-brand-text">
+        <h2>hk interio</h2>
+        <span>SAHARSA</span>
+      </div>
+    </div>
+    <p class="footer-desc">
+      Premium furniture & home interior store in Saharsa for modern sofas, wooden beds, dining sets, wardrobes & office furniture.
+    </p>
+    <div class="social-row">
+      <a href="https://www.facebook.com/hkinterionashik/" target="_blank" class="social-circle"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://www.instagram.com/hkinteriosaharsa?avpt=Mmptdm5ta2pjNmw1" target="_blank" class="social-circle"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://wa.me/919709555394" target="_blank" class="social-circle"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+
+    <div class="footer-links-grid">
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a onclick="switchTab('home')">Home</a></li>
+          <li><a onclick="filterByCategory('All')">All Products</a></li>
+          <li><a onclick="switchTab('wishlist')">My Wishlist</a></li>
+          <li><a onclick="openCart()">My Cart</a></li>
+          <li><a href="#contactSection">Contact Us</a></li>
         </ul>
-        <button class="btn-gold" onclick="openModal('General Room Booking')">Book Now</button>
-    </header>
-
-    <!-- Dynamic Auto-Sliding Hero Banner -->
-    <div class="hero-slider" id="home">
-        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1542314831-c6a4d14d8373?auto=format&fit=crop&w=1600&q=80');">
-            <p class="hero-subtitle">Welcome to Royal Hospitality</p>
-            <h1>Hotel Golden Plaza</h1>
-            <p>Experience unmatched comfort, luxury rooms, fine dining, and grand banquet facilities.</p>
-            <button class="btn-gold" onclick="openModal('Deluxe Room')">Book Your Stay</button>
-        </div>
-
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=80');">
-            <p class="hero-subtitle">Premium Comfort & Elegance</p>
-            <h1>Luxury Rooms & Suites</h1>
-            <p>Modern interiors, plush bedding, and 24/7 personalized room service for every guest.</p>
-            <a href="#rooms" class="btn-gold">Explore Rooms</a>
-        </div>
-
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80');">
-            <p class="hero-subtitle">Celebrate Grand Moments</p>
-            <h1>Royal Banquet & Dining</h1>
-            <p>Host unforgettable weddings, receptions, and corporate events in our grand hall.</p>
-            <button class="btn-gold" onclick="openModal('Banquet / Event Booking')">Book Banquet</button>
-        </div>
-
-        <button class="slider-arrow prev-slide" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
-        <button class="slider-arrow next-slide" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a onclick="filterByCategory('Sofa')">Sofa</a></li>
+          <li><a onclick="filterByCategory('Beds')">Beds</a></li>
+          <li><a onclick="filterByCategory('Dining')">Dining</a></li>
+          <li><a onclick="filterByCategory('Wardrobe')">Wardrobe</a></li>
+          <li><a onclick="filterByCategory('Office')">Office</a></li>
+          <li><a onclick="filterByCategory('Decor')">Decor</a></li>
+        </ul>
+      </div>
     </div>
 
-    <!-- Quick Booking Bar -->
-    <div class="booking-bar">
-        <div class="input-group">
-            <label>Check-In Date</label>
-            <input type="date" id="barCheckin">
-        </div>
-        <div class="input-group">
-            <label>Check-Out Date</label>
-            <input type="date" id="barCheckout">
-        </div>
-        <div class="input-group">
-            <label>Select Room</label>
-            <select id="barRoom">
-                <option value="Deluxe Room (₹1,999)">Deluxe Room (₹1,999)</option>
-                <option value="Super Deluxe Room (₹2,999)">Super Deluxe Room (₹2,999)</option>
-                <option value="Royal Golden Suite (₹4,499)">Royal Golden Suite (₹4,499)</option>
-            </select>
-        </div>
-        <div class="input-group" style="display: flex; align-items: flex-end;">
-            <button class="btn-gold" style="width: 100%; padding: 11px;" onclick="barToModal()">Book Now</button>
-        </div>
+    <div class="footer-contact-list">
+      <h4>Contact</h4>
+      <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span>hk interio Showroom, Saharsa, Bihar 852201</span></div>
+      <a href="tel:+919709555394" class="contact-item"><i class="fa-solid fa-phone"></i><span>+91 97095 55394</span></a>
+      <a href="https://wa.me/919709555394" target="_blank" class="contact-item"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp (+91 97095 55394)</span></a>
+      <a href="https://www.instagram.com/hkinteriosaharsa?avpt=Mmptdm5ta2pjNmw1" target="_blank" class="contact-item"><i class="fa-brands fa-instagram"></i><span>@hkinteriosaharsa</span></a>
     </div>
 
-    <!-- Rooms Section with Multi-Photo Sliders -->
-    <section id="rooms">
-        <div class="section-title reveal">
-            <h2>Our Luxury Rooms</h2>
-            <p>Swipe or click arrows on any room to view multiple interior photos.</p>
-        </div>
-
-        <div class="rooms-grid">
-            <!-- Room 1 -->
-            <div class="room-card reveal">
-                <div class="room-img-box">
-                    <img id="roomImg0" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Deluxe Room">
-                    <button class="room-nav room-prev" onclick="changeRoomPhoto(0, -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="room-nav room-next" onclick="changeRoomPhoto(0, 1)"><i class="fas fa-chevron-right"></i></button>
-                    <span class="photo-badge" id="badge0">1 / 3 Photos</span>
-                </div>
-                <div class="room-info">
-                    <h3>Deluxe Room</h3>
-                    <div class="room-price">₹1,999 <span>/ Night</span></div>
-                    <p style="font-size: 0.88rem; color: #bbb;">Cozy AC room with king-size bed, smart LED TV, and complimentary breakfast.</p>
-                    <div class="room-features">
-                        <span><i class="fas fa-wifi"></i> Wi-Fi</span>
-                        <span><i class="fas fa-snowflake"></i> AC</span>
-                        <span><i class="fas fa-bed"></i> King Bed</span>
-                    </div>
-                    <button class="btn-gold" style="width: 100%;" onclick="openModal('Deluxe Room - ₹1,999/Night')">Book Now</button>
-                </div>
-            </div>
-
-            <!-- Room 2 -->
-            <div class="room-card reveal">
-                <div class="room-img-box">
-                    <img id="roomImg1" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Super Deluxe Room">
-                    <button class="room-nav room-prev" onclick="changeRoomPhoto(1, -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="room-nav room-next" onclick="changeRoomPhoto(1, 1)"><i class="fas fa-chevron-right"></i></button>
-                    <span class="photo-badge" id="badge1">1 / 3 Photos</span>
-                </div>
-                <div class="room-info">
-                    <h3>Super Deluxe Room</h3>
-                    <div class="room-price">₹2,999 <span>/ Night</span></div>
-                    <p style="font-size: 0.88rem; color: #bbb;">Spacious luxury room with city view, sofa seating, mini-fridge & premium bath.</p>
-                    <div class="room-features">
-                        <span><i class="fas fa-wifi"></i> High-Speed</span>
-                        <span><i class="fas fa-coffee"></i> Tea/Coffee</span>
-                        <span><i class="fas fa-tv"></i> Smart TV</span>
-                    </div>
-                    <button class="btn-gold" style="width: 100%;" onclick="openModal('Super Deluxe Room - ₹2,999/Night')">Book Now</button>
-                </div>
-            </div>
-
-            <!-- Room 3 -->
-            <div class="room-card reveal">
-                <div class="room-img-box">
-                    <img id="roomImg2" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Royal Suite">
-                    <button class="room-nav room-prev" onclick="changeRoomPhoto(2, -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="room-nav room-next" onclick="changeRoomPhoto(2, 1)"><i class="fas fa-chevron-right"></i></button>
-                    <span class="photo-badge" id="badge2">1 / 3 Photos</span>
-                </div>
-                <div class="room-info">
-                    <h3>Royal Golden Suite</h3>
-                    <div class="room-price">₹4,499 <span>/ Night</span></div>
-                    <p style="font-size: 0.88rem; color: #bbb;">Our finest suite featuring separate living area, bathtub, and VIP hospitality.</p>
-                    <div class="room-features">
-                        <span><i class="fas fa-crown"></i> VIP</span>
-                        <span><i class="fas fa-bath"></i> Bathtub</span>
-                        <span><i class="fas fa-utensils"></i> Breakfast</span>
-                    </div>
-                    <button class="btn-gold" style="width: 100%;" onclick="openModal('Royal Golden Suite - ₹4,499/Night')">Book Now</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Amenities Section -->
-    <section id="amenities" class="amenities-bg">
-        <div class="section-title reveal">
-            <h2>Hotel Facilities</h2>
-            <p>Everything you need for a comfortable business trip or family vacation.</p>
-        </div>
-
-        <div class="amenities-grid reveal">
-            <div class="amenity-box">
-                <i class="fas fa-utensils"></i>
-                <h3>Fine Dining Restaurant</h3>
-                <p style="font-size: 0.85rem; color: #bbb; margin-top: 8px;">Delicious Indian, Chinese & Tandoori dishes.</p>
-            </div>
-            <div class="amenity-box">
-                <i class="fas fa-glass-cheers"></i>
-                <h3>Grand Banquet Hall</h3>
-                <p style="font-size: 0.85rem; color: #bbb; margin-top: 8px;">Perfect venue for weddings, parties & meetings.</p>
-            </div>
-            <div class="amenity-box">
-                <i class="fas fa-parking"></i>
-                <h3>Free Secure Parking</h3>
-                <p style="font-size: 0.85rem; color: #bbb; margin-top: 8px;">24/7 CCTV monitored spacious parking area.</p>
-            </div>
-            <div class="amenity-box">
-                <i class="fas fa-concierge-bell"></i>
-                <h3>24/7 Room Service</h3>
-                <p style="font-size: 0.85rem; color: #bbb; margin-top: 8px;">Round-the-clock front desk & housekeeping.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Dynamic Filterable Photo Gallery -->
-    <section id="gallery">
-        <div class="section-title reveal">
-            <h2>Photo Gallery</h2>
-            <p>Click on any category to filter or click a photo to view full screen.</p>
-        </div>
-
-        <div class="gallery-filters reveal">
-            <button class="filter-btn active" onclick="filterGallery('all', this)">All Photos</button>
-            <button class="filter-btn" onclick="filterGallery('rooms', this)">Rooms</button>
-            <button class="filter-btn" onclick="filterGallery('dining', this)">Restaurant</button>
-            <button class="filter-btn" onclick="filterGallery('banquet', this)">Banquet & Lobby</button>
-        </div>
-
-        <div class="gallery-grid reveal">
-            <div class="gallery-item rooms" onclick="openLightbox(this)">
-                <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=700&q=80" alt="Luxury Bedroom">
-                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-            </div>
-            <div class="gallery-item banquet" onclick="openLightbox(this)">
-                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80" alt="Hotel Exterior">
-                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-            </div>
-            <div class="gallery-item dining" onclick="openLightbox(this)">
-                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Restaurant">
-                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-            </div>
-            <div class="gallery-item rooms" onclick="openLightbox(this)">
-                <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=700&q=80" alt="Suite Interior">
-                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-            </div>
-            <div class="gallery-item banquet" onclick="openLightbox(this)">
-                <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80" alt="Banquet Hall">
-                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-            </div>
-            <div class="gallery-item dining" onclick="openLightbox(this)">
-                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80" alt="Fine Dining">
-                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-            </div>
-            <div class="gallery-item banquet" onclick="openLightbox(this)">
-                <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=700&q=80" alt="Hotel Lobby">
-                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-            </div>
-            <div class="gallery-item rooms" onclick="openLightbox(this)">
-                <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=700&q=80" alt="Luxury Washroom">
-                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h3>Hotel Golden Plaza</h3>
-                <p>Luxury stay, fine dining, and memorable events with warm hospitality.</p>
-                <button class="btn-gold" style="margin-top: 10px;" onclick="openModal('General Inquiry')">Book Now</button>
-            </div>
-            <div class="footer-col">
-                <h3>Quick Links</h3>
-                <a href="#home">Home</a>
-                <a href="#rooms">Rooms & Tariff</a>
-                <a href="#amenities">Facilities</a>
-                <a href="#gallery">Photo Gallery</a>
-            </div>
-            <div class="footer-col">
-                <h3>Contact Us</h3>
-                <p><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i> Main Station Road, City Center</p>
-                <p><i class="fas fa-phone" style="color: var(--gold);"></i> +91 98765 43210</p>
-                <p><i class="fas fa-envelope" style="color: var(--gold);"></i> booking@hotelgoldenplaza.com</p>
-            </div>
-        </div>
-        <div class="copyright">
-            &copy; 2026 Hotel Golden Plaza. All Rights Reserved.
-        </div>
-    </footer>
-
-    <!-- Lightbox Modal -->
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <span class="lightbox-close">&times;</span>
-        <img id="lightboxImg" src="" alt="Full View">
+    <div class="admin-pill-wrap">
+      <button class="admin-login-pill" onclick="openAdminLogin()">
+        <i class="fa-solid fa-key"></i> Admin Login
+      </button>
     </div>
 
-    <!-- Interactive Booking Popup Modal -->
-    <div class="modal" id="bookingModal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal()">&times;</span>
-            <h3>Book Your Stay</h3>
-            <div class="input-group">
-                <label>Selected Room / Package</label>
-                <input type="text" id="modalRoom" readonly>
-            </div>
-            <div class="input-group">
-                <label>Guest Name</label>
-                <input type="text" id="guestName" placeholder="Enter your full name" required>
-            </div>
-            <div class="input-group">
-                <label>Mobile Number</label>
-                <input type="tel" id="guestPhone" placeholder="Enter 10-digit mobile number" required>
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div class="input-group">
-                    <label>Check-In</label>
-                    <input type="date" id="modalCheckin">
-                </div>
-                <div class="input-group">
-                    <label>Check-Out</label>
-                    <input type="date" id="modalCheckout">
-                </div>
-            </div>
-            <button class="btn-gold" style="width: 100%; margin-top: 10px;" onclick="sendWhatsAppBooking()">
-                <i class="fab fa-whatsapp"></i> Confirm via WhatsApp
-            </button>
-        </div>
+    <div class="footer-bottom">
+      <p>© 2026 hk interio Saharsa. All rights reserved.</p>
+      <p>Quality Furniture & Home Interiors</p>
+    </div>
+  </footer>
+
+  <!-- ================= BOTTOM NAV ================= -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="navHome" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
+    <div class="nav-item" id="navCats" onclick="switchTab('categories')"><i class="fa-solid fa-grip"></i><span>Categories</span></div>
+    <div class="nav-item" id="navWish" onclick="switchTab('wishlist')"><i class="fa-solid fa-heart"></i><span>Wishlist</span></div>
+    <div class="nav-item" id="navContact" onclick="scrollToContact()"><i class="fa-solid fa-phone"></i><span>Contact</span></div>
+  </nav>
+
+  <!-- ================= FLIPKART-STYLE FULL PRODUCT PAGE ================= -->
+  <section class="product-page" id="productPage">
+    <div class="pdp-header">
+      <button class="icon-btn" onclick="closeProductPage()"><i class="fa-solid fa-arrow-left"></i></button>
+      <div class="pdp-header-title" id="pdpHeaderTitle">Product Details</div>
+      <button class="icon-btn" onclick="openCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge" id="pdpCartCount">0</span>
+      </button>
     </div>
 
-    <!-- Floating WhatsApp Button -->
-    <a href="#" class="whatsapp-float" onclick="openModal('Quick WhatsApp Inquiry')">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <img src="" alt="" class="pdp-hero-img" id="pdpImg" />
 
-    <script>
-        // Apna WhatsApp number yahan update karein
-        const hotelWhatsApp = "919876543210";
+    <div class="pdp-card">
+      <div class="pdp-brand" id="pdpBrand"></div>
+      <h1 class="pdp-title" id="pdpTitle"></h1>
+      <div>
+        <span class="pdp-price" id="pdpPrice"></span>
+        <span class="pdp-old-price" id="pdpOldPrice"></span>
+        <span class="pdp-off">10% OFF</span>
+      </div>
+      <div class="pdp-actions">
+        <button class="btn-dark" id="pdpAddBtn">Add to Cart</button>
+        <button class="btn-primary" id="pdpBuyBtn"><i class="fa-brands fa-whatsapp"></i> Buy Now</button>
+      </div>
+    </div>
 
-        // 1. Mobile Menu Toggle
-        function toggleMenu() {
-            document.getElementById('navLinks').classList.toggle('show');
-        }
+    <div class="pdp-card">
+      <div class="pdp-section-title">Product Details</div>
+      <p class="pdp-text" id="pdpDetails"></p>
+    </div>
 
-        // 2. Hero Auto-Slider
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.slide');
+    <div class="pdp-card">
+      <div class="pdp-section-title">Functions & Features</div>
+      <p class="pdp-text" id="pdpFunctions"></p>
+      <div class="pdp-chips">
+        <span class="pdp-chip"><i class="fa-solid fa-shield-halved"></i> Warranty Available</span>
+        <span class="pdp-chip"><i class="fa-solid fa-truck"></i> Delivery Support</span>
+        <span class="pdp-chip"><i class="fa-solid fa-screwdriver-wrench"></i> Easy Setup</span>
+      </div>
+    </div>
 
-        function changeSlide(dir) {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide + dir + slides.length) % slides.length;
-            slides[currentSlide].classList.add('active');
-        }
-        setInterval(() => changeSlide(1), 5000); // Har 5 second mein banner badlega
+    <div class="section-header">
+      <h3>Suggested Products</h3>
+    </div>
+    <div class="suggested-grid" id="suggestedGrid"></div>
 
-        // 3. Multi-Photo Room Sliders
-        const roomGalleries = [
-            [
-                "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80",
-                "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80",
-                "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80"
-            ],
-            [
-                "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
-                "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=800&q=80",
-                "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=800&q=80"
-            ],
-            [
-                "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80",
-                "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80",
-                "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80"
-            ]
-        ];
-        const roomIndexes = [0, 0, 0];
+    <!-- Same HK Interio Contact Footer at the end of Product Page -->
+    <div id="pdpFooterMount"></div>
+  </section>
 
-        function changeRoomPhoto(roomIdx, dir) {
-            const total = roomGalleries[roomIdx].length;
-            roomIndexes[roomIdx] = (roomIndexes[roomIdx] + dir + total) % total;
-            document.getElementById(`roomImg${roomIdx}`).src = roomGalleries[roomIdx][roomIndexes[roomIdx]];
-            document.getElementById(`badge${roomIdx}`).innerText = `${roomIndexes[roomIdx] + 1} / ${total} Photos`;
-        }
+  <!-- ================= 4-SECOND DISCOUNT POPUP ================= -->
+  <div class="popup-backdrop" id="discountPopup">
+    <div class="offer-popup">
+      <button class="popup-close" onclick="closeDiscountPopup()">&times;</button>
+      <h2>Get 10% off on all Furniture</h2>
+      <p>Enter your details to unlock instant 10% discount on your order!</p>
+      <input type="text" id="leadName" class="popup-input" placeholder="Your Full Name" />
+      <input type="tel" id="leadPhone" class="popup-input" placeholder="Mobile Number (10 digits)" maxlength="10" />
+      <select id="leadCategory" class="popup-input">
+        <option value="">Select category of Furniture</option>
+        <option value="Sofa">Sofa</option>
+        <option value="Beds">Beds</option>
+        <option value="Dining">Dining</option>
+        <option value="Wardrobe">Wardrobe</option>
+        <option value="Office">Office</option>
+        <option value="Decor">Decor</option>
+      </select>
+      <button class="shine-btn" onclick="submitLead()">Get 10% discount</button>
+    </div>
+  </div>
 
-        // 4. Filterable Gallery
-        function filterGallery(category, btn) {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+  <!-- ================= ADMIN LOGIN SCREEN ================= -->
+  <div class="admin-login-screen" id="adminLoginScreen">
+    <div class="login-card">
+      <div class="login-logo-circle">hk</div>
+      <div class="login-sub-brand">hk interio Saharsa</div>
+      <h1>Admin Login</h1>
 
-            document.querySelectorAll('.gallery-item').forEach(item => {
-                if (category === 'all' || item.classList.contains(category)) {
-                    item.style.display = 'block';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        }
+      <div class="login-field">
+        <label>Admin ID</label>
+        <input type="text" id="adminIdInput" placeholder="Enter Admin ID" />
+      </div>
+      <div class="login-field">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="adminPwInput" placeholder="Enter Password" />
+          <button type="button" class="pw-toggle" onclick="toggleAdminPw()"><i class="fa-regular fa-eye" id="pwEyeIcon"></i></button>
+        </div>
+      </div>
 
-        // 5. Lightbox Fullscreen Photo
-        function openLightbox(el) {
-            const imgSrc = el.querySelector('img').src;
-            document.getElementById('lightboxImg').src = imgSrc;
-            document.getElementById('lightbox').style.display = 'flex';
-        }
+      <button class="login-submit-btn" onclick="handleAdminSignIn()">Sign In</button>
+      <div class="login-error" id="loginError">Invalid Admin ID or Password!</div>
+      <button class="back-site-btn" onclick="closeAdminLogin()">← Back to website</button>
+    </div>
+  </div>
 
-        function closeLightbox() {
-            document.getElementById('lightbox').style.display = 'none';
-        }
+  <!-- ================= ADMIN DASHBOARD ================= -->
+  <div class="admin-dashboard" id="adminDashboard">
+    <div class="admin-topbar">
+      <h2><i class="fa-solid fa-gauge"></i> hk interio Admin</h2>
+      <button class="plain-action-btn" style="color:#FFA700;" onclick="logoutAdmin()">Logout</button>
+    </div>
+    <div class="admin-tabs">
+      <div class="admin-tab active" id="tabBtnProducts" onclick="switchAdminTab('products')">Products</div>
+      <div class="admin-tab" id="tabBtnLeads" onclick="switchAdminTab('leads')">Leads (<span id="leadsCount">0</span>)</div>
+      <div class="admin-tab" id="tabBtnThemes" onclick="switchAdminTab('themes')">Themes</div>
+    </div>
 
-        // 6. Booking Modal Logic
-        function openModal(roomName) {
-            document.getElementById('modalRoom').value = roomName;
-            document.getElementById('bookingModal').style.display = 'flex';
-        }
+    <div class="admin-body">
+      <!-- Products Tab -->
+      <div id="adminTabProducts">
+        <div class="admin-card">
+          <h3 id="formHeading">Add New Product</h3>
+          <input type="hidden" id="editProdId" value="" />
+          <select id="pCat" class="admin-select">
+            <option value="Sofa">Sofa</option>
+            <option value="Beds">Beds</option>
+            <option value="Dining">Dining</option>
+            <option value="Wardrobe">Wardrobe</option>
+            <option value="Office">Office</option>
+            <option value="Decor">Decor</option>
+          </select>
+          <input type="text" id="pName" class="admin-input" placeholder="Product Name" />
+          <input type="text" id="pBrand" class="admin-input" placeholder="Product Brand (e.g. hk interio)" />
+          <input type="number" id="pPrice" class="admin-input" placeholder="Product Price (₹)" />
+          <textarea id="pDetails" class="admin-textarea" placeholder="Product Details (wood quality, size, finish, warranty...)"></textarea>
+          <textarea id="pFunctions" class="admin-textarea" placeholder="Functions & Features (hydraulic storage, recliner, fold-out, soft-close...)"></textarea>
+          <label style="font-size:12px;font-weight:700;display:block;margin-bottom:5px;">Product Image (Saves in Firebase)</label>
+          <input type="file" id="pImageFile" accept="image/*" class="admin-input" onchange="previewUploadImage(event)" />
+          <img id="pImagePreview" src="" style="width:80px;height:80px;object-fit:cover;border-radius:8px;display:none;margin-bottom:10px;" />
+          <button class="login-submit-btn" style="margin-top:0" id="saveProdBtn" onclick="saveProduct()">Save Product to Firebase</button>
+          <button class="back-site-btn" id="cancelEditBtn" style="display:none;width:100%;margin-top:8px;" onclick="resetProdForm()">Cancel Edit</button>
+        </div>
 
-        function barToModal() {
-            const room = document.getElementById('barRoom').value;
-            document.getElementById('modalCheckin').value = document.getElementById('barCheckin').value;
-            document.getElementById('modalCheckout').value = document.getElementById('barCheckout').value;
-            openModal(room);
-        }
+        <div class="admin-card">
+          <h3>Existing Products</h3>
+          <div id="adminProductList">Loading...</div>
+        </div>
+      </div>
 
-        function closeModal() {
-            document.getElementById('bookingModal').style.display = 'none';
-        }
+      <!-- Leads Tab -->
+      <div id="adminTabLeads" style="display:none;">
+        <div class="admin-card">
+          <h3>Discount Popup Leads</h3>
+          <div id="adminLeadsList">No leads yet.</div>
+        </div>
+      </div>
 
-        function sendWhatsAppBooking() {
-            const name = document.getElementById('guestName').value.trim();
-            const phone = document.getElementById('guestPhone').value.trim();
-            const room = document.getElementById('modalRoom').value;
-            const checkin = document.getElementById('modalCheckin').value || 'Not selected';
-            const checkout = document.getElementById('modalCheckout').value || 'Not selected';
+      <!-- Themes Tab -->
+      <div id="adminTabThemes" style="display:none;">
+        <div class="admin-card">
+          <h3>Select Website Theme</h3>
+          <div class="theme-grid">
+            <div class="theme-option" style="background:#FFA700;color:#1E272E;" onclick="applyAndSaveTheme('yellow')">Amber Yellow</div>
+            <div class="theme-option" style="background:#8B0000;" onclick="applyAndSaveTheme('crimson')">Royal Crimson</div>
+            <div class="theme-option" style="background:#0F766E;" onclick="applyAndSaveTheme('emerald')">Emerald Green</div>
+            <div class="theme-option" style="background:#1D4ED8;" onclick="applyAndSaveTheme('blue')">Flipkart Blue</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-            if (!name || !phone) {
-                alert("Please enter your Name and Mobile Number!");
-                return;
-            }
+  <!-- ================= OVERLAY & CART ================= -->
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
 
-            const msg = `*New Booking - Hotel Golden Plaza*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Room:* ${room}%0A*Check-In:* ${checkin}%0A*Check-Out:* ${checkout}`;
-            window.open(`https://wa.me/${hotelWhatsApp}?text=${msg}`, '_blank');
-            closeModal();
-        }
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <span><i class="fa-solid fa-cart-shopping"></i> My Cart</span>
+      <button class="icon-btn" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:10px;">
+        <span>Total</span><span id="cartTotal">₹0</span>
+      </div>
+      <button class="wa-btn" onclick="checkoutWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</button>
+    </div>
+  </aside>
 
-        // 7. Scroll Reveal Animation
-        window.addEventListener('scroll', () => {
-            document.querySelectorAll('.reveal').forEach(el => {
-                const top = el.getBoundingClientRect().top;
-                if (top < window.innerHeight - 80) {
-                    el.classList.add('active');
-                }
-            });
+  <div class="toast" id="toast">Done!</div>
+
+  <script>
+    // ================= FIREBASE SETUP =================
+    const firebaseConfig = {
+      apiKey: "AIzaSyCNdeDRPRDO_Lp79-WumqJCxRV-jQq9uC0",
+      authDomain: "abhinav-83619.firebaseapp.com",
+      databaseURL: "https://abhinav-83619-default-rtdb.firebaseio.com",
+      projectId: "abhinav-83619",
+      storageBucket: "abhinav-83619.firebasestorage.app",
+      messagingSenderId: "548634273548",
+      appId: "1:548634273548:web:27e2305361c059dbffcb29",
+      measurementId: "G-7LWH41NCXV"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const WHATSAPP_NUMBER = "919709555394";
+    const ADMIN_ID = "HK interio shop";
+    const ADMIN_PW = "Harish Kumar HK";
+
+    const CATEGORIES = [
+      { id: "All", name: "All", icon: "fa-border-all" },
+      { id: "Sofa", name: "Sofa", icon: "fa-couch" },
+      { id: "Beds", name: "Beds", icon: "fa-bed" },
+      { id: "Dining", name: "Dining", icon: "fa-utensils" },
+      { id: "Wardrobe", name: "Wardrobe", icon: "fa-door-closed" },
+      { id: "Office", name: "Office", icon: "fa-chair" },
+      { id: "Decor", name: "Decor", icon: "fa-lamp" }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { id: "demo1", name: "Royal Velvet L-Shape Sofa", brand: "hk interio", category: "Sofa", price: 24999, details: "Solid teak wood frame with high-density foam and stain-resistant velvet.", functions: "Modular L-shape seating, removable cushion covers, easy wipe finish.", image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" },
+      { id: "demo2", name: "Sheesham King Size Bed", brand: "hk interio", category: "Beds", price: 31500, details: "Seasoned Sheesham wood with matte walnut polish and sturdy slats.", functions: "Hydraulic lift-up storage box with dust-proof base.", image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80" },
+      { id: "demo3", name: "6-Seater Marble Dining Set", brand: "hk interio", category: "Dining", price: 36999, details: "Glossy marble-finish top with 6 cushioned ergonomic chairs.", functions: "Scratch-resistant tabletop, stackable dining chairs.", image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=600&q=80" },
+      { id: "demo4", name: "3-Door Sliding Wardrobe", brand: "hk interio", category: "Wardrobe", price: 22499, details: "Engineered wood cabinet with hanging rods and shelves.", functions: "Space-saving sliding doors, soft-close channels, internal locker.", image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80" },
+      { id: "demo5", name: "Ergonomic Office Chair", brand: "hk interio", category: "Office", price: 6499, details: "Breathable mesh backrest with padded seat.", functions: "360° swivel, pneumatic height adjustment, tilt lock.", image: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=600&q=80" },
+      { id: "demo6", name: "Teak Wood Coffee Table", brand: "hk interio", category: "Decor", price: 5299, details: "Compact living room center table with natural wood grain.", functions: "Lower magazine shelf, rounded safety corners.", image: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    let PRODUCTS = [];
+    let LEADS = [];
+    let activeCategory = "All";
+    let showWishlistOnly = false;
+    let cart = JSON.parse(localStorage.getItem("hk_cart") || "[]");
+    let wishlist = JSON.parse(localStorage.getItem("hk_wishlist") || "[]");
+    let uploadedBase64 = "";
+
+    const formatINR = (num) => "₹" + Number(num || 0).toLocaleString("en-IN");
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    // Clone footer into Product Page so every product page ends with full HK Interio contact section
+    document.getElementById("pdpFooterMount").innerHTML = document.getElementById("contactSection").outerHTML;
+
+    // ================= FIREBASE LIVE LISTENERS =================
+    db.ref("products").on("value", (snap) => {
+      const val = snap.val();
+      PRODUCTS = val ? Object.keys(val).map(key => ({ id: key, ...val[key] })) : DEFAULT_PRODUCTS;
+      renderProducts();
+      renderAdminProducts();
+    });
+
+    db.ref("leads").on("value", (snap) => {
+      const val = snap.val();
+      LEADS = val ? Object.keys(val).map(key => ({ id: key, ...val[key] })).reverse() : [];
+      document.getElementById("leadsCount").textContent = LEADS.length;
+      renderAdminLeads();
+    });
+
+    db.ref("settings/theme").on("value", (snap) => {
+      document.body.setAttribute("data-theme", snap.val() || "yellow");
+    });
+
+    // ================= 4-SECOND DISCOUNT POPUP =================
+    setTimeout(() => {
+      if (!sessionStorage.getItem("hk_popup_closed")) {
+        document.getElementById("discountPopup").classList.add("show");
+      }
+    }, 4000);
+
+    function closeDiscountPopup() {
+      document.getElementById("discountPopup").classList.remove("show");
+      sessionStorage.setItem("hk_popup_closed", "1");
+    }
+
+    function submitLead() {
+      const name = document.getElementById("leadName").value.trim();
+      const phone = document.getElementById("leadPhone").value.trim();
+      const category = document.getElementById("leadCategory").value;
+      if (!name || phone.length < 10 || !category) {
+        showToast("Please fill Name, 10-digit Number & Category");
+        return;
+      }
+      const now = new Date();
+      db.ref("leads").push({
+        name, phone, category,
+        date: now.toLocaleDateString("en-IN"),
+        time: now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
+        createdAt: Date.now()
+      }).then(() => {
+        showToast("10% Discount Unlocked!");
+        closeDiscountPopup();
+      }).catch(() => showToast("Error saving lead. Check Firebase rules."));
+    }
+
+    // ================= ADMIN LOGIN & DASHBOARD =================
+    function openAdminLogin() {
+      document.getElementById("loginError").style.display = "none";
+      document.getElementById("adminLoginScreen").classList.add("show");
+    }
+    function closeAdminLogin() { document.getElementById("adminLoginScreen").classList.remove("show"); }
+    function toggleAdminPw() {
+      const inp = document.getElementById("adminPwInput");
+      const icon = document.getElementById("pwEyeIcon");
+      if (inp.type === "password") { inp.type = "text"; icon.className = "fa-regular fa-eye-slash"; }
+      else { inp.type = "password"; icon.className = "fa-regular fa-eye"; }
+    }
+    function handleAdminSignIn() {
+      const id = document.getElementById("adminIdInput").value.trim();
+      const pw = document.getElementById("adminPwInput").value.trim();
+      if (id === ADMIN_ID && pw === ADMIN_PW) {
+        closeAdminLogin();
+        document.getElementById("adminDashboard").classList.add("show");
+      } else {
+        document.getElementById("loginError").style.display = "block";
+      }
+    }
+    function logoutAdmin() { document.getElementById("adminDashboard").classList.remove("show"); }
+    function switchAdminTab(tab) {
+      ["products", "leads", "themes"].forEach(t => {
+        document.getElementById("adminTab" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = (t === tab) ? "block" : "none";
+        document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      });
+    }
+
+    function previewUploadImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 550;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedBase64 = canvas.toDataURL("image/jpeg", 0.72);
+          const prev = document.getElementById("pImagePreview");
+          prev.src = uploadedBase64; prev.style.display = "block";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProduct() {
+      const editId = document.getElementById("editProdId").value;
+      const category = document.getElementById("pCat").value;
+      const name = document.getElementById("pName").value.trim();
+      const brand = document.getElementById("pBrand").value.trim() || "hk interio";
+      const price = Number(document.getElementById("pPrice").value);
+      const details = document.getElementById("pDetails").value.trim();
+      const functions = document.getElementById("pFunctions").value.trim();
+      if (!name || !price) { showToast("Enter Product Name & Price"); return; }
+
+      const payload = { category, name, brand, price, details, functions };
+      if (uploadedBase64) payload.image = uploadedBase64;
+
+      if (editId) {
+        db.ref("products/" + editId).update(payload).then(() => {
+          showToast("Product Updated!"); resetProdForm();
         });
-        window.dispatchEvent(new Event('scroll'));
-    </script>
+      } else {
+        if (!payload.image) payload.image = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80";
+        db.ref("products").push(payload).then(() => {
+          showToast("Product Added to Firebase!"); resetProdForm();
+        });
+      }
+    }
 
+    function editProduct(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("editProdId").value = p.id;
+      document.getElementById("pCat").value = p.category;
+      document.getElementById("pName").value = p.name;
+      document.getElementById("pBrand").value = p.brand || "";
+      document.getElementById("pPrice").value = p.price;
+      document.getElementById("pDetails").value = p.details || "";
+      document.getElementById("pFunctions").value = p.functions || "";
+      uploadedBase64 = "";
+      document.getElementById("pImagePreview").src = p.image;
+      document.getElementById("pImagePreview").style.display = "block";
+      document.getElementById("formHeading").textContent = "Edit Product";
+      document.getElementById("saveProdBtn").textContent = "Update Product";
+      document.getElementById("cancelEditBtn").style.display = "block";
+      document.querySelector(".admin-body").scrollTop = 0;
+    }
+
+    function deleteProduct(id) {
+      if (confirm("Delete this product?")) {
+        db.ref("products/" + id).remove().then(() => showToast("Product Deleted"));
+      }
+    }
+
+    function resetProdForm() {
+      document.getElementById("editProdId").value = "";
+      document.getElementById("pName").value = "";
+      document.getElementById("pBrand").value = "";
+      document.getElementById("pPrice").value = "";
+      document.getElementById("pDetails").value = "";
+      document.getElementById("pFunctions").value = "";
+      document.getElementById("pImageFile").value = "";
+      document.getElementById("pImagePreview").style.display = "none";
+      uploadedBase64 = "";
+      document.getElementById("formHeading").textContent = "Add New Product";
+      document.getElementById("saveProdBtn").textContent = "Save Product to Firebase";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    function renderAdminProducts() {
+      const wrap = document.getElementById("adminProductList");
+      wrap.innerHTML = PRODUCTS.map(p => `
+        <div class="admin-prod-item">
+          <img src="${p.image}" alt="" />
+          <div class="admin-prod-meta">
+            <b>${p.name}</b>
+            <span>${p.category} • ${formatINR(p.price)}</span>
+          </div>
+          <div>
+            <button class="plain-action-btn" onclick="editProduct('${p.id}')">Edit</button>
+            <button class="plain-action-btn" onclick="deleteProduct('${p.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminLeads() {
+      const wrap = document.getElementById("adminLeadsList");
+      if (!LEADS.length) { wrap.innerHTML = "<p style='color:#777;font-size:13px;'>Abhi koi lead nahi aayi hai.</p>"; return; }
+      wrap.innerHTML = LEADS.map(l => `
+        <div class="lead-card">
+          <div class="lead-top"><span>${l.name}</span><span>${l.category}</span></div>
+          <div class="lead-meta"><i class="fa-solid fa-phone"></i> ${l.phone} • <i class="fa-regular fa-clock"></i> ${l.date} ${l.time}</div>
+          <div>
+            <a href="tel:+91${l.phone}" class="plain-action-btn" style="text-decoration:none;">Call</a>
+            <a href="https://wa.me/91${l.phone}" target="_blank" class="plain-action-btn" style="text-decoration:none;">WhatsApp</a>
+            <button class="plain-action-btn" onclick="db.ref('leads/${l.id}').remove()">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function applyAndSaveTheme(themeName) {
+      db.ref("settings/theme").set(themeName).then(() => showToast("Theme updated for all users!"));
+    }
+
+    // ================= STOREFRONT UI & FULL PRODUCT PAGE =================
+    function renderCategories() {
+      document.getElementById("categoryStrip").innerHTML = CATEGORIES.map(cat => `
+        <div class="cat-item ${activeCategory === cat.id && !showWishlistOnly ? 'active' : ''}" onclick="filterByCategory('${cat.id}')">
+          <div class="cat-icon"><i class="fa-solid ${cat.icon}"></i></div>
+          <div class="cat-name">${cat.name}</div>
+        </div>
+      `).join("");
+    }
+
+    function cardHTML(p) {
+      const wished = wishlist.includes(p.id);
+      const oldP = Math.round(p.price * 1.25);
+      return `
+        <article class="product-card" onclick="openProductPage('${p.id}')">
+          <div class="card-img-wrap">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            <span class="discount-pill">10% OFF</span>
+            <button class="wish-btn ${wished ? 'active' : ''}" onclick="toggleWishlist(event, '${p.id}')">
+              <i class="fa-${wished ? 'solid' : 'regular'} fa-heart"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="card-brand">${p.brand || "hk interio"} • ${p.category}</div>
+            <div class="card-title">${p.name}</div>
+            <div class="price-row">
+              <span class="price-now">${formatINR(p.price)}</span>
+              <span class="price-old">${formatINR(oldP)}</span>
+            </div>
+            <button class="add-btn" onclick="addToCart(event, '${p.id}')">Add to Cart</button>
+          </div>
+        </article>`;
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = PRODUCTS.filter(p => {
+        const mc = activeCategory === "All" || p.category === activeCategory;
+        const mq = !q || p.name.toLowerCase().includes(q) || (p.brand || "").toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const mw = !showWishlistOnly || wishlist.includes(p.id);
+        return mc && mq && mw;
+      });
+      document.getElementById("productCount").textContent = `${list.length} items`;
+      document.getElementById("sectionTitle").textContent = showWishlistOnly ? "My Wishlist" : (activeCategory === "All" ? "Trending Furniture" : `${activeCategory} Collection`);
+
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = list.length ? list.map(cardHTML).join("") : `<div style="grid-column:1/-1;text-align:center;padding:30px;color:#777;">Koi furniture nahi mila.</div>`;
+    }
+
+    function openProductPage(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("pdpHeaderTitle").textContent = p.name;
+      document.getElementById("pdpImg").src = p.image;
+      document.getElementById("pdpBrand").textContent = `${p.brand || "hk interio"} • ${p.category}`;
+      document.getElementById("pdpTitle").textContent = p.name;
+      document.getElementById("pdpPrice").textContent = formatINR(p.price);
+      document.getElementById("pdpOldPrice").textContent = formatINR(Math.round(p.price * 1.25));
+      document.getElementById("pdpDetails").textContent = p.details || "Premium quality furniture crafted for long-lasting home & office use.";
+      document.getElementById("pdpFunctions").textContent = p.functions || "Comfortable seating/storage design with low maintenance finish.";
+      document.getElementById("pdpCartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+
+      document.getElementById("pdpAddBtn").onclick = () => addToCart(null, p.id);
+      document.getElementById("pdpBuyBtn").onclick = () => {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi hk interio, mujhe order karna hai: ${p.name} (${formatINR(p.price)})`)}`, "_blank");
+      };
+
+      const suggested = PRODUCTS.filter(x => x.id !== p.id);
+      document.getElementById("suggestedGrid").innerHTML = suggested.slice(0, 4).map(cardHTML).join("");
+
+      const page = document.getElementById("productPage");
+      page.scrollTop = 0;
+      page.classList.add("open");
+    }
+
+    function closeProductPage() {
+      document.getElementById("productPage").classList.remove("open");
+    }
+
+    function filterByCategory(catId) {
+      closeProductPage();
+      activeCategory = catId; showWishlistOnly = false;
+      renderCategories(); renderProducts();
+      document.getElementById("sectionTitle").scrollIntoView({ behavior: "smooth" });
+    }
+    function handleSearch() {
+      document.getElementById("clearSearchBtn").style.display = document.getElementById("searchInput").value ? "block" : "none";
+      renderProducts();
+    }
+    function clearSearch() { document.getElementById("searchInput").value = ""; handleSearch(); }
+    function toggleWishlist(e, id) {
+      e.stopPropagation();
+      wishlist = wishlist.includes(id) ? wishlist.filter(w => w !== id) : [...wishlist, id];
+      localStorage.setItem("hk_wishlist", JSON.stringify(wishlist));
+      renderProducts();
+    }
+    function addToCart(e, id) {
+      if (e) e.stopPropagation();
+      const ex = cart.find(c => c.id === id);
+      if (ex) ex.qty++; else cart.push({ id, qty: 1 });
+      localStorage.setItem("hk_cart", JSON.stringify(cart));
+      updateCartBadge(); showToast("Added to cart!");
+    }
+    function updateCartBadge() {
+      const total = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("headerCartCount").textContent = total;
+      document.getElementById("pdpCartCount").textContent = total;
+    }
+    function openCart() {
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = `<div style="text-align:center;padding:40px;color:#777;">Cart khali hai.</div>`;
+        document.getElementById("cartFooter").style.display = "none";
+      } else {
+        let total = 0;
+        wrap.innerHTML = cart.map(item => {
+          const p = PRODUCTS.find(x => x.id === item.id);
+          if (!p) return "";
+          total += p.price * item.qty;
+          return `
+            <div class="cart-item">
+              <img src="${p.image}" />
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:700">${p.name}</div>
+                <div style="font-weight:800">${formatINR(p.price * item.qty)}</div>
+                <div class="cart-item-actions">
+                  <div class="qty-box">
+                    <button onclick="changeQty('${p.id}', -1)">-</button>
+                    <span>${item.qty}</span>
+                    <button onclick="changeQty('${p.id}', 1)">+</button>
+                  </div>
+                  <button class="remove-plain-btn" onclick="removeCart('${p.id}')">Remove</button>
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+        document.getElementById("cartTotal").textContent = formatINR(total);
+        document.getElementById("cartFooter").style.display = "block";
+      }
+      document.getElementById("overlay").classList.add("show");
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      localStorage.setItem("hk_cart", JSON.stringify(cart));
+      updateCartBadge(); openCart();
+    }
+    function removeCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      localStorage.setItem("hk_cart", JSON.stringify(cart));
+      updateCartBadge(); openCart();
+    }
+    function checkoutWhatsApp() {
+      let msg = ["*New Order - hk interio*"]; let total = 0;
+      cart.forEach((i, idx) => {
+        const p = PRODUCTS.find(x => x.id === i.id); if (!p) return;
+        total += p.price * i.qty; msg.push(`${idx + 1}. ${p.name} x${i.qty} = ${formatINR(p.price * i.qty)}`);
+      });
+      msg.push(`\n*Total: ${formatINR(total)}*`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg.join("\n"))}`, "_blank");
+    }
+    function closeCart() {
+      document.getElementById("overlay").classList.remove("show");
+      document.getElementById("cartDrawer").classList.remove("open");
+    }
+    function switchTab(tab) {
+      closeProductPage();
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      if (tab === "home") { showWishlistOnly = false; activeCategory = "All"; document.getElementById("navHome").classList.add("active"); renderCategories(); renderProducts(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      if (tab === "categories") { document.getElementById("navCats").classList.add("active"); document.getElementById("categoryStrip").scrollIntoView({ behavior: "smooth" }); }
+      if (tab === "wishlist") { showWishlistOnly = true; document.getElementById("navWish").classList.add("active"); renderCategories(); renderProducts(); document.getElementById("sectionTitle").scrollIntoView({ behavior: "smooth" }); }
+    }
+    function scrollToContact() {
+      closeProductPage();
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      document.getElementById("navContact").classList.add("active");
+      document.getElementById("contactSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Slider & Timer
+    let curSlide = 0;
+    const dotsWrap = document.getElementById("sliderDots");
+    for (let i = 0; i < 3; i++) {
+      const d = document.createElement("div"); d.className = "dot" + (i === 0 ? " active" : "");
+      d.onclick = () => goSlide(i); dotsWrap.appendChild(d);
+    }
+    function goSlide(i) {
+      curSlide = i; document.getElementById("heroSlides").style.transform = `translateX(-${i * 100}%)`;
+      document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("active", idx === i));
+    }
+    setInterval(() => goSlide((curSlide + 1) % 3), 3800);
+    let secs = 4 * 3600 + 28 * 60 + 59;
+    setInterval(() => {
+      if (secs > 0) secs--;
+      document.getElementById("hrs").textContent = String(Math.floor(secs / 3600)).padStart(2, "0");
+      document.getElementById("mins").textContent = String(Math.floor((secs % 3600) / 60)).padStart(2, "0");
+      document.getElementById("secs").textContent = String(secs % 60).padStart(2, "0");
+    }, 1000);
+
+    updateCartBadge();
+    renderCategories();
+  </script>
 </body>
 </html>
