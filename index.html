@@ -45,6 +45,51 @@
       overflow-x: hidden;
     }
 
+    /* ================= FULL-WIDTH YELLOW & BLACK HEADLINE BAR ================= */
+    .top-headline-bar {
+      background: var(--primary);
+      color: #000000;
+      width: 100%;
+      height: 36px;
+      margin: 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-top: 1px solid rgba(0,0,0,0.12);
+      border-bottom: 1px solid rgba(0,0,0,0.16);
+    }
+    .headline-badge {
+      background: #000000;
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 4px 9px;
+      margin-left: 12px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+    .headline-marquee {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      margin: 0 12px;
+    }
+    .headline-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: headlineScroll 16s linear infinite;
+    }
+    @keyframes headlineScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
     /* ================= HEADER ================= */
     .app-header {
       position: sticky; top: 0; z-index: 1000;
@@ -92,7 +137,7 @@
       padding: 12px; box-shadow: var(--shadow); scrollbar-width: none;
     }
     .categories-strip::-webkit-scrollbar { display: none; }
-    .cat-item { display: flex; flex-direction: column; align-items: center; min-width: 64px; cursor: pointer; flex-shrink: 0; }
+    .cat-item { display: flex; flex-direction: column; align-items: center; min-width: 68px; cursor: pointer; flex-shrink: 0; }
     .cat-icon {
       width: 50px; height: 50px; border-radius: 50%; background: #FFF6E0;
       border: 2px solid transparent; display: flex; align-items: center; justify-content: center;
@@ -139,10 +184,18 @@
     .section-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px; }
     .section-header h3 { font-size: 16px; font-weight: 700; color: #1E272E; }
     .count-badge { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .see-all-link { font-size: 12px; font-weight: 700; color: #1E272E; background: transparent; border: none; cursor: pointer; }
 
     .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 10px 16px; }
     @media (min-width: 640px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 960px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .horizontal-row {
+      display: flex; overflow-x: auto; gap: 10px; padding: 0 10px 16px;
+      scroll-snap-type: x mandatory; scrollbar-width: none;
+    }
+    .horizontal-row::-webkit-scrollbar { display: none; }
+    .horizontal-row .product-card { min-width: 168px; max-width: 168px; flex-shrink: 0; scroll-snap-align: start; }
 
     .product-card {
       background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow);
@@ -252,6 +305,8 @@
       color: var(--dark); font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .footer-bottom { border-top: 1px solid rgba(0,0,0,0.2); padding-top: 16px; text-align: center; font-size: 12px; font-weight: 600; opacity: 0.9; }
+    .footer-credit { margin-top: 8px; font-size: 12px; font-weight: 600; }
+    .footer-credit a { color: var(--dark); font-weight: 800; text-decoration: underline; }
 
     /* ================= BOTTOM NAVIGATION ================= */
     .bottom-nav {
@@ -264,7 +319,7 @@
     .nav-item.active { color: #1E272E; }
     .nav-item.active i { color: #E69500; }
 
-    /* ================= 4-SECOND DISCOUNT POPUP (No Badge) ================= */
+    /* ================= 4-SECOND DISCOUNT POPUP ================= */
     .popup-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2000;
       display: none; align-items: center; justify-content: center; padding: 18px;
@@ -303,7 +358,7 @@
     }
     @keyframes shineSweep { 0% { left: -100%; } 60%, 100% { left: 160%; } }
 
-    /* ================= ADMIN LOGIN SCREEN (Watermark + Stylish Font + Clean) ================= */
+    /* ================= ADMIN LOGIN SCREEN ================= */
     .admin-login-screen {
       position: fixed; inset: 0; background: var(--primary); z-index: 2500;
       display: none; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
@@ -369,11 +424,11 @@
     }
     .admin-topbar h2 { font-size: 17px; font-weight: 800; }
     .admin-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); background: #FFFFFF;
+      display: grid; grid-template-columns: repeat(4, 1fr); background: #FFFFFF;
       border-bottom: 1px solid var(--border);
     }
     .admin-tab {
-      padding: 12px 6px; text-align: center; font-size: 13px; font-weight: 700;
+      padding: 12px 4px; text-align: center; font-size: 12px; font-weight: 700;
       color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer;
     }
     .admin-tab.active { color: #1E272E; border-bottom-color: #FFA700; }
@@ -394,7 +449,6 @@
     .admin-prod-meta b { font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .admin-prod-meta span { font-size: 12px; color: var(--muted); }
 
-    /* Plain black text Edit & Delete buttons (no rectangle bg) */
     .plain-action-btn {
       background: transparent; border: none; padding: 4px 6px;
       font-size: 13px; font-weight: 700; color: #1E272E; cursor: pointer;
@@ -431,7 +485,6 @@
     .qty-box button { width: 26px; height: 26px; border: none; background: #F5F5F5; font-weight: 700; cursor: pointer; }
     .qty-box span { padding: 0 9px; font-size: 13px; font-weight: 700; }
 
-    /* Plain black Remove text (no red bg/color) */
     .remove-plain-btn {
       background: transparent; border: none; color: #1E272E;
       font-size: 13px; font-weight: 700; cursor: pointer; padding: 2px 4px;
@@ -466,7 +519,7 @@
     <div class="search-wrap">
       <div class="search-box">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="searchInput" placeholder="Search sofa, bed, dining, wardrobe..." oninput="handleSearch()" />
+        <input type="text" id="searchInput" placeholder="Search sofa, bed, dining, wardrobe, dressing table..." oninput="handleSearch()" />
         <i class="fa-solid fa-xmark clear-btn" id="clearSearchBtn" onclick="clearSearch()"></i>
       </div>
     </div>
@@ -475,35 +528,20 @@
   <!-- ================= CATEGORIES ================= -->
   <section class="categories-strip" id="categoryStrip"></section>
 
+  <!-- ================= FULL-WIDTH YELLOW & BLACK HEADLINE ================= -->
+  <div class="top-headline-bar">
+    <span class="headline-badge">LIVE</span>
+    <div class="headline-marquee">
+      <div class="headline-track">
+        hk interio Saharsa • Flat 10% Off on Sofas, Beds, Dining Sets, Wardrobes &amp; Dressing Tables • Free Delivery Support
+      </div>
+    </div>
+  </div>
+
   <!-- ================= HERO SLIDER ================= -->
   <section class="banner-section">
     <div class="slider-container">
-      <div class="slides" id="heroSlides">
-        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80')">
-          <div class="slide-content">
-            <span class="slide-tag">Grand Sale</span>
-            <h2>Luxury Sofas Up to 50% Off</h2>
-            <p>Teak wood frames & premium velvet finish.</p>
-            <button class="slide-btn" onclick="filterByCategory('Sofa')">Shop Sofas</button>
-          </div>
-        </div>
-        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80')">
-          <div class="slide-content">
-            <span class="slide-tag">New Arrival</span>
-            <h2>King Size Storage Beds</h2>
-            <p>Modern bedroom furniture built to last.</p>
-            <button class="slide-btn" onclick="filterByCategory('Beds')">Explore Beds</button>
-          </div>
-        </div>
-        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=80')">
-          <div class="slide-content">
-            <span class="slide-tag">Best Seller</span>
-            <h2>6-Seater Dining Sets</h2>
-            <p>Upgrade your family dining experience.</p>
-            <button class="slide-btn" onclick="filterByCategory('Dining')">View Deals</button>
-          </div>
-        </div>
-      </div>
+      <div class="slides" id="heroSlides"></div>
       <div class="dots" id="sliderDots"></div>
     </div>
   </section>
@@ -527,6 +565,9 @@
   </div>
   <main class="product-grid" id="productGrid"></main>
 
+  <!-- Category Left-to-Right Sections -->
+  <div id="categoryRowsContainer"></div>
+
   <!-- ================= QUICK CALL & WHATSAPP ================= -->
   <section class="quick-action-bar">
     <a href="tel:+919709555394" class="pill-cta pill-call"><i class="fa-solid fa-phone"></i> Call</a>
@@ -543,7 +584,7 @@
       </div>
     </div>
     <p class="footer-desc">
-      Premium furniture & home interior store in Saharsa for modern sofas, wooden beds, dining sets, wardrobes & office furniture.
+      Premium furniture &amp; home interior store in Saharsa for modern sofas, wooden beds, dining sets, wardrobes &amp; dressing tables.
     </p>
     <div class="social-row">
       <a href="https://www.facebook.com/hkinterionashik/" target="_blank" class="social-circle"><i class="fa-brands fa-facebook-f"></i></a>
@@ -565,11 +606,11 @@
       <div class="footer-col">
         <h4>Categories</h4>
         <ul>
-          <li><a onclick="filterByCategory('Sofa')">Sofa</a></li>
           <li><a onclick="filterByCategory('Beds')">Beds</a></li>
+          <li><a onclick="filterByCategory('Sofa')">Sofa</a></li>
           <li><a onclick="filterByCategory('Dining')">Dining</a></li>
           <li><a onclick="filterByCategory('Wardrobe')">Wardrobe</a></li>
-          <li><a onclick="filterByCategory('Office')">Office</a></li>
+          <li><a onclick="filterByCategory('Dressing table')">Dressing table</a></li>
           <li><a onclick="filterByCategory('Decor')">Decor</a></li>
         </ul>
       </div>
@@ -591,7 +632,8 @@
 
     <div class="footer-bottom">
       <p>© 2026 hk interio Saharsa. All rights reserved.</p>
-      <p>Quality Furniture & Home Interiors</p>
+      <p>Quality Furniture &amp; Home Interiors</p>
+      <p class="footer-credit">Designed &amp; Developed by <a href="https://narrowofficial.com" target="_blank" rel="noopener noreferrer">narrow</a></p>
     </div>
   </footer>
 
@@ -636,7 +678,7 @@
     </div>
 
     <div class="pdp-card">
-      <div class="pdp-section-title">Functions & Features</div>
+      <div class="pdp-section-title">Functions &amp; Features</div>
       <p class="pdp-text" id="pdpFunctions"></p>
       <div class="pdp-chips">
         <span class="pdp-chip"><i class="fa-solid fa-shield-halved"></i> Warranty Available</span>
@@ -650,7 +692,6 @@
     </div>
     <div class="suggested-grid" id="suggestedGrid"></div>
 
-    <!-- Same HK Interio Contact Footer at the end of Product Page -->
     <div id="pdpFooterMount"></div>
   </section>
 
@@ -664,11 +705,11 @@
       <input type="tel" id="leadPhone" class="popup-input" placeholder="Mobile Number (10 digits)" maxlength="10" />
       <select id="leadCategory" class="popup-input">
         <option value="">Select category of Furniture</option>
-        <option value="Sofa">Sofa</option>
         <option value="Beds">Beds</option>
+        <option value="Sofa">Sofa</option>
         <option value="Dining">Dining</option>
         <option value="Wardrobe">Wardrobe</option>
-        <option value="Office">Office</option>
+        <option value="Dressing table">Dressing table</option>
         <option value="Decor">Decor</option>
       </select>
       <button class="shine-btn" onclick="submitLead()">Get 10% discount</button>
@@ -708,6 +749,7 @@
     </div>
     <div class="admin-tabs">
       <div class="admin-tab active" id="tabBtnProducts" onclick="switchAdminTab('products')">Products</div>
+      <div class="admin-tab" id="tabBtnSlider" onclick="switchAdminTab('slider')">Slider Photo</div>
       <div class="admin-tab" id="tabBtnLeads" onclick="switchAdminTab('leads')">Leads (<span id="leadsCount">0</span>)</div>
       <div class="admin-tab" id="tabBtnThemes" onclick="switchAdminTab('themes')">Themes</div>
     </div>
@@ -719,18 +761,18 @@
           <h3 id="formHeading">Add New Product</h3>
           <input type="hidden" id="editProdId" value="" />
           <select id="pCat" class="admin-select">
-            <option value="Sofa">Sofa</option>
             <option value="Beds">Beds</option>
+            <option value="Sofa">Sofa</option>
             <option value="Dining">Dining</option>
             <option value="Wardrobe">Wardrobe</option>
-            <option value="Office">Office</option>
+            <option value="Dressing table">Dressing table</option>
             <option value="Decor">Decor</option>
           </select>
           <input type="text" id="pName" class="admin-input" placeholder="Product Name" />
           <input type="text" id="pBrand" class="admin-input" placeholder="Product Brand (e.g. hk interio)" />
           <input type="number" id="pPrice" class="admin-input" placeholder="Product Price (₹)" />
           <textarea id="pDetails" class="admin-textarea" placeholder="Product Details (wood quality, size, finish, warranty...)"></textarea>
-          <textarea id="pFunctions" class="admin-textarea" placeholder="Functions & Features (hydraulic storage, recliner, fold-out, soft-close...)"></textarea>
+          <textarea id="pFunctions" class="admin-textarea" placeholder="Functions &amp; Features (hydraulic storage, recliner, fold-out, soft-close...)"></textarea>
           <label style="font-size:12px;font-weight:700;display:block;margin-bottom:5px;">Product Image (Saves in Firebase)</label>
           <input type="file" id="pImageFile" accept="image/*" class="admin-input" onchange="previewUploadImage(event)" />
           <img id="pImagePreview" src="" style="width:80px;height:80px;object-fit:cover;border-radius:8px;display:none;margin-bottom:10px;" />
@@ -741,6 +783,34 @@
         <div class="admin-card">
           <h3>Existing Products</h3>
           <div id="adminProductList">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Slider Photo Tab (Max 3 Photos) -->
+      <div id="adminTabSlider" style="display:none;">
+        <div class="admin-card">
+          <h3>Add Slider Photo (<span id="sliderCountLabel">0</span>/3)</h3>
+          <input type="text" id="sTag" class="admin-input" placeholder="Badge Text (e.g. Grand Sale)" />
+          <input type="text" id="sTitle" class="admin-input" placeholder="Slide Title (e.g. Luxury Sofas Up to 50% Off)" />
+          <input type="text" id="sDesc" class="admin-input" placeholder="Short Subtitle" />
+          <select id="sCategory" class="admin-select">
+            <option value="All">Button opens: All</option>
+            <option value="Beds">Button opens: Beds</option>
+            <option value="Sofa">Button opens: Sofa</option>
+            <option value="Dining">Button opens: Dining</option>
+            <option value="Wardrobe">Button opens: Wardrobe</option>
+            <option value="Dressing table">Button opens: Dressing table</option>
+            <option value="Decor">Button opens: Decor</option>
+          </select>
+          <label style="font-size:12px;font-weight:700;display:block;margin-bottom:5px;">Slider Photo (Max 3 allowed)</label>
+          <input type="file" id="sImageFile" accept="image/*" class="admin-input" onchange="previewSliderImage(event)" />
+          <img id="sImagePreview" src="" style="width:120px;height:70px;object-fit:cover;border-radius:8px;display:none;margin-bottom:10px;" />
+          <button class="login-submit-btn" style="margin-top:0" onclick="saveSliderPhoto()">Save Slider Photo</button>
+        </div>
+
+        <div class="admin-card">
+          <h3>Uploaded Slider Photos</h3>
+          <div id="adminSliderList">Loading...</div>
         </div>
       </div>
 
@@ -807,12 +877,20 @@
 
     const CATEGORIES = [
       { id: "All", name: "All", icon: "fa-border-all" },
-      { id: "Sofa", name: "Sofa", icon: "fa-couch" },
       { id: "Beds", name: "Beds", icon: "fa-bed" },
+      { id: "Sofa", name: "Sofa", icon: "fa-couch" },
       { id: "Dining", name: "Dining", icon: "fa-utensils" },
       { id: "Wardrobe", name: "Wardrobe", icon: "fa-door-closed" },
-      { id: "Office", name: "Office", icon: "fa-chair" },
+      { id: "Dressing table", name: "Dressing table", icon: "fa-wand-magic-sparkles" },
       { id: "Decor", name: "Decor", icon: "fa-lamp" }
+    ];
+
+    const ROW_ORDER = ["Beds", "Sofa", "Dining", "Wardrobe", "Dressing table", "Decor"];
+
+    const DEFAULT_SLIDES = [
+      { id: "def_s1", tag: "Grand Sale", title: "Luxury Sofas Up to 50% Off", desc: "Teak wood frames & premium velvet finish.", category: "Sofa", image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80" },
+      { id: "def_s2", tag: "New Arrival", title: "King Size Storage Beds", desc: "Modern bedroom furniture built to last.", category: "Beds", image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80" },
+      { id: "def_s3", tag: "Best Seller", title: "6-Seater Dining Sets", desc: "Upgrade your family dining experience.", category: "Dining", image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=80" }
     ];
 
     const DEFAULT_PRODUCTS = [
@@ -820,17 +898,21 @@
       { id: "demo2", name: "Sheesham King Size Bed", brand: "hk interio", category: "Beds", price: 31500, details: "Seasoned Sheesham wood with matte walnut polish and sturdy slats.", functions: "Hydraulic lift-up storage box with dust-proof base.", image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80" },
       { id: "demo3", name: "6-Seater Marble Dining Set", brand: "hk interio", category: "Dining", price: 36999, details: "Glossy marble-finish top with 6 cushioned ergonomic chairs.", functions: "Scratch-resistant tabletop, stackable dining chairs.", image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=600&q=80" },
       { id: "demo4", name: "3-Door Sliding Wardrobe", brand: "hk interio", category: "Wardrobe", price: 22499, details: "Engineered wood cabinet with hanging rods and shelves.", functions: "Space-saving sliding doors, soft-close channels, internal locker.", image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80" },
-      { id: "demo5", name: "Ergonomic Office Chair", brand: "hk interio", category: "Office", price: 6499, details: "Breathable mesh backrest with padded seat.", functions: "360° swivel, pneumatic height adjustment, tilt lock.", image: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=600&q=80" },
+      { id: "demo5", name: "Modern Mirror Dressing Table", brand: "hk interio", category: "Dressing table", price: 8999, details: "Full-length clear mirror with storage drawers and cushioned stool.", functions: "Multi-drawer organizer, smooth slider channels, compact bedroom fit.", image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80" },
       { id: "demo6", name: "Teak Wood Coffee Table", brand: "hk interio", category: "Decor", price: 5299, details: "Compact living room center table with natural wood grain.", functions: "Lower magazine shelf, rounded safety corners.", image: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=600&q=80" }
     ];
 
     let PRODUCTS = [];
+    let SLIDERS = [];
     let LEADS = [];
     let activeCategory = "All";
     let showWishlistOnly = false;
     let cart = JSON.parse(localStorage.getItem("hk_cart") || "[]");
     let wishlist = JSON.parse(localStorage.getItem("hk_wishlist") || "[]");
     let uploadedBase64 = "";
+    let sliderBase64 = "";
+    let curSlide = 0;
+    let sliderTimer = null;
 
     const formatINR = (num) => "₹" + Number(num || 0).toLocaleString("en-IN");
     function showToast(msg) {
@@ -839,8 +921,9 @@
       setTimeout(() => t.classList.remove("show"), 2200);
     }
 
-    // Clone footer into Product Page so every product page ends with full HK Interio contact section
-    document.getElementById("pdpFooterMount").innerHTML = document.getElementById("contactSection").outerHTML;
+    const footerClone = document.getElementById("contactSection").cloneNode(true);
+    footerClone.removeAttribute("id");
+    document.getElementById("pdpFooterMount").appendChild(footerClone);
 
     // ================= FIREBASE LIVE LISTENERS =================
     db.ref("products").on("value", (snap) => {
@@ -848,6 +931,13 @@
       PRODUCTS = val ? Object.keys(val).map(key => ({ id: key, ...val[key] })) : DEFAULT_PRODUCTS;
       renderProducts();
       renderAdminProducts();
+    });
+
+    db.ref("slider").on("value", (snap) => {
+      const val = snap.val();
+      SLIDERS = val ? Object.keys(val).map(key => ({ id: key, ...val[key] })) : [];
+      renderSlider();
+      renderAdminSliders();
     });
 
     db.ref("leads").on("value", (snap) => {
@@ -860,6 +950,41 @@
     db.ref("settings/theme").on("value", (snap) => {
       document.body.setAttribute("data-theme", snap.val() || "yellow");
     });
+
+    // ================= SLIDER RENDER =================
+    function renderSlider() {
+      const list = SLIDERS.length ? SLIDERS : DEFAULT_SLIDES;
+      const slidesEl = document.getElementById("heroSlides");
+      const dotsWrap = document.getElementById("sliderDots");
+
+      slidesEl.innerHTML = list.map(s => `
+        <div class="slide" style="background-image:url('${s.image}')">
+          <div class="slide-content">
+            <span class="slide-tag">${s.tag || "Special Offer"}</span>
+            <h2>${s.title || "hk interio"}</h2>
+            <p>${s.desc || ""}</p>
+            <button class="slide-btn" onclick="filterByCategory('${s.category || "All"}')">Shop Now</button>
+          </div>
+        </div>
+      `).join("");
+
+      dotsWrap.innerHTML = list.map((_, i) => `
+        <div class="dot ${i === 0 ? 'active' : ''}" onclick="goSlide(${i})"></div>
+      `).join("");
+
+      curSlide = 0;
+      slidesEl.style.transform = "translateX(0%)";
+      if (sliderTimer) clearInterval(sliderTimer);
+      if (list.length > 1) {
+        sliderTimer = setInterval(() => goSlide((curSlide + 1) % list.length), 3800);
+      }
+    }
+
+    function goSlide(i) {
+      curSlide = i;
+      document.getElementById("heroSlides").style.transform = `translateX(-${i * 100}%)`;
+      document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("active", idx === i));
+    }
 
     // ================= 4-SECOND DISCOUNT POPUP =================
     setTimeout(() => {
@@ -917,9 +1042,10 @@
     }
     function logoutAdmin() { document.getElementById("adminDashboard").classList.remove("show"); }
     function switchAdminTab(tab) {
-      ["products", "leads", "themes"].forEach(t => {
-        document.getElementById("adminTab" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = (t === tab) ? "block" : "none";
-        document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      ["products", "slider", "leads", "themes"].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("adminTab" + cap).style.display = (t === tab) ? "block" : "none";
+        document.getElementById("tabBtn" + cap).classList.toggle("active", t === tab);
       });
     }
 
@@ -943,6 +1069,80 @@
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    function previewSliderImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 800;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          sliderBase64 = canvas.toDataURL("image/jpeg", 0.75);
+          const prev = document.getElementById("sImagePreview");
+          prev.src = sliderBase64; prev.style.display = "block";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveSliderPhoto() {
+      if (SLIDERS.length >= 3) {
+        showToast("Maximum 3 slider photos allowed! Delete one first.");
+        return;
+      }
+      if (!sliderBase64) {
+        showToast("Please select a slider photo!");
+        return;
+      }
+      const tag = document.getElementById("sTag").value.trim() || "Special Offer";
+      const title = document.getElementById("sTitle").value.trim() || "hk interio";
+      const desc = document.getElementById("sDesc").value.trim() || "";
+      const category = document.getElementById("sCategory").value;
+
+      db.ref("slider").push({ tag, title, desc, category, image: sliderBase64 }).then(() => {
+        showToast("Slider photo added!");
+        document.getElementById("sTag").value = "";
+        document.getElementById("sTitle").value = "";
+        document.getElementById("sDesc").value = "";
+        document.getElementById("sImageFile").value = "";
+        document.getElementById("sImagePreview").style.display = "none";
+        sliderBase64 = "";
+      }).catch(() => showToast("Error saving slider. Check Firebase rules."));
+    }
+
+    function deleteSliderPhoto(id) {
+      if (confirm("Delete this slider photo?")) {
+        db.ref("slider/" + id).remove().then(() => showToast("Slider photo deleted"));
+      }
+    }
+
+    function renderAdminSliders() {
+      document.getElementById("sliderCountLabel").textContent = SLIDERS.length;
+      const wrap = document.getElementById("adminSliderList");
+      if (!SLIDERS.length) {
+        wrap.innerHTML = "<p style='color:#777;font-size:13px;'>Abhi default slider chal raha hai. Maximum 3 photos upload kar sakte hain.</p>";
+        return;
+      }
+      wrap.innerHTML = SLIDERS.map(s => `
+        <div class="admin-prod-item">
+          <img src="${s.image}" alt="" />
+          <div class="admin-prod-meta">
+            <b>${s.title || "Slider Photo"}</b>
+            <span>${s.tag || ""} • ${s.category || "All"}</span>
+          </div>
+          <div>
+            <button class="plain-action-btn" onclick="deleteSliderPhoto('${s.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
     }
 
     function saveProduct() {
@@ -1047,7 +1247,7 @@
       db.ref("settings/theme").set(themeName).then(() => showToast("Theme updated for all users!"));
     }
 
-    // ================= STOREFRONT UI & FULL PRODUCT PAGE =================
+    // ================= STOREFRONT UI =================
     function renderCategories() {
       document.getElementById("categoryStrip").innerHTML = CATEGORIES.map(cat => `
         <div class="cat-item ${activeCategory === cat.id && !showWishlistOnly ? 'active' : ''}" onclick="filterByCategory('${cat.id}')">
@@ -1081,6 +1281,32 @@
         </article>`;
     }
 
+    function renderCategoryRows() {
+      const container = document.getElementById("categoryRowsContainer");
+      const q = document.getElementById("searchInput").value.trim();
+
+      if (activeCategory !== "All" || showWishlistOnly || q) {
+        container.innerHTML = "";
+        return;
+      }
+
+      container.innerHTML = ROW_ORDER.map(catName => {
+        const items = PRODUCTS.filter(p => p.category === catName);
+        if (!items.length) return "";
+        return `
+          <section>
+            <div class="section-header">
+              <h3>${catName}</h3>
+              <button class="see-all-link" onclick="filterByCategory('${catName}')">View all</button>
+            </div>
+            <div class="horizontal-row">
+              ${items.map(cardHTML).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
     function renderProducts() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const list = PRODUCTS.filter(p => {
@@ -1094,6 +1320,8 @@
 
       const grid = document.getElementById("productGrid");
       grid.innerHTML = list.length ? list.map(cardHTML).join("") : `<div style="grid-column:1/-1;text-align:center;padding:30px;color:#777;">Koi furniture nahi mila.</div>`;
+
+      renderCategoryRows();
     }
 
     function openProductPage(id) {
@@ -1229,18 +1457,6 @@
       document.getElementById("contactSection").scrollIntoView({ behavior: "smooth" });
     }
 
-    // Slider & Timer
-    let curSlide = 0;
-    const dotsWrap = document.getElementById("sliderDots");
-    for (let i = 0; i < 3; i++) {
-      const d = document.createElement("div"); d.className = "dot" + (i === 0 ? " active" : "");
-      d.onclick = () => goSlide(i); dotsWrap.appendChild(d);
-    }
-    function goSlide(i) {
-      curSlide = i; document.getElementById("heroSlides").style.transform = `translateX(-${i * 100}%)`;
-      document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("active", idx === i));
-    }
-    setInterval(() => goSlide((curSlide + 1) % 3), 3800);
     let secs = 4 * 3600 + 28 * 60 + 59;
     setInterval(() => {
       if (secs > 0) secs--;
@@ -1251,6 +1467,7 @@
 
     updateCartBadge();
     renderCategories();
+    renderSlider();
   </script>
 </body>
 </html>
