@@ -34,7 +34,8 @@
       color: rgba(30, 39, 46, 0.09); transform: rotate(-18deg); pointer-events: none; user-select: none;
     }
     .login-card { position: relative; z-index: 1; background: #FFFFFF; width: 100%; max-width: 390px; border-radius: 22px; padding: 32px 24px 26px; text-align: center; box-shadow: 0 18px 45px rgba(0,0,0,0.28); }
-    .login-logo-circle { width: 82px; height: 82px; border-radius: 50%; background: #1E272E; color: #FFA700; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 800; border: 4px solid #FFA700; }
+    .login-logo-circle { width: 82px; height: 82px; border-radius: 50%; background: #1E272E; color: #FFA700; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 800; border: 4px solid #FFA700; overflow: hidden; }
+    .login-logo-circle img { width: 100%; height: 100%; object-fit: cover; }
     .login-sub-brand { font-size: 13px; font-weight: 700; color: #8B5A00; margin-bottom: 4px; }
     .login-card h1 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 800; font-size: 34px; color: #1E272E; margin-bottom: 20px; }
     .login-field { text-align: left; margin-bottom: 15px; }
@@ -63,6 +64,22 @@
     .admin-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 12px; color: #1E272E; }
     .admin-input, .admin-select, .admin-textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-size: 14px; margin-bottom: 10px; font-family: inherit; outline: none; }
     .admin-textarea { min-height: 78px; resize: vertical; }
+
+    /* Full-bleed Admin Carousel Preview */
+    .admin-carousel { position: relative; border-radius: 12px; overflow: hidden; background: #1E272E; height: 190px; margin-bottom: 12px; }
+    .admin-carousel-track { display: flex; height: 100%; transition: transform 0.4s ease; }
+    .admin-carousel-slide { position: relative; min-width: 100%; height: 100%; }
+    .admin-carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .admin-carousel-caption {
+      position: absolute; inset: auto 0 0 0; padding: 14px 16px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.72)); color: #FFFFFF;
+    }
+    .admin-carousel-caption b { font-size: 15px; display: block; }
+    .admin-carousel-caption span { font-size: 12px; opacity: 0.92; }
+    .admin-carousel-dots { position: absolute; bottom: 8px; right: 12px; display: flex; gap: 6px; }
+    .admin-carousel-dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: rgba(255,255,255,0.45); cursor: pointer; }
+    .admin-carousel-dot.active { width: 20px; background: #FFA700; }
+
     .admin-prod-item { display: flex; gap: 10px; padding: 10px; border: 1px solid #EAEAEA; border-radius: 10px; margin-bottom: 10px; align-items: center; }
     .admin-prod-item img { width: 58px; height: 58px; object-fit: cover; border-radius: 6px; }
     .admin-prod-meta { flex: 1; min-width: 0; }
@@ -84,7 +101,9 @@
 
   <div class="admin-login-screen" id="adminLoginScreen">
     <div class="login-card">
-      <div class="login-logo-circle">hk</div>
+      <div class="login-logo-circle">
+        <img src="./Screenshot_20261230_162432_Gallery.jpg" alt="hk interio" />
+      </div>
       <div class="login-sub-brand">hk interio Saharsa</div>
       <h1>Admin Login</h1>
       <div class="login-field">
@@ -125,6 +144,11 @@
 
     <div class="admin-body">
       <div id="adminTabProducts">
+        <div class="admin-carousel" aria-label="Featured Carousel">
+          <div class="admin-carousel-track" id="adminCarouselTrack"></div>
+          <div class="admin-carousel-dots" id="adminCarouselDots"></div>
+        </div>
+
         <div class="admin-card">
           <h3 id="formHeading">Add New Product</h3>
           <input type="hidden" id="editProdId" value="" />
@@ -210,6 +234,9 @@
   <div class="toast" id="toast">Done!</div>
 
   <script>
+    const AUTH_KEY = "hk_admin_auth_persistent";
+    const HERO_IMAGE = "./Screenshot_20261230_162432_Gallery.jpg";
+
     let adminInstallPrompt = null;
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
@@ -251,8 +278,14 @@
     const ADMIN_ID = "HK interio shop";
     const ADMIN_PW = "Harish Kumar HK";
 
+    const DEFAULT_CAROUSEL_SLIDES = [
+      { image: HERO_IMAGE, title: "hk interio Saharsa", desc: "Full-bleed showroom showcase" },
+      { image: HERO_IMAGE, title: "Live Catalog Control", desc: "Products, offers & leads in one place" }
+    ];
+
     let PRODUCTS = [], SLIDERS = [], LEADS = [], globalDiscountPercent = 10;
     let uploadedBase64 = "", sliderBase64 = "";
+    let carouselIdx = 0, carouselTimer = null;
 
     const formatINR = (num) => "₹" + Number(num || 0).toLocaleString("en-IN");
     const getDiscountedPrice = (origPrice) => globalDiscountPercent > 0 ? Math.round(Number(origPrice || 0) * (1 - globalDiscountPercent / 100)) : Number(origPrice || 0);
@@ -270,27 +303,32 @@
       else { inp.type = "password"; icon.className = "fa-regular fa-eye"; }
     }
 
+    function showDashboard() {
+      document.getElementById("adminLoginScreen").style.display = "none";
+      document.getElementById("adminDashboard").classList.add("show");
+      renderAdminCarousel();
+    }
+
     function handleAdminSignIn() {
       const id = document.getElementById("adminIdInput").value.trim();
       const pw = document.getElementById("adminPwInput").value.trim();
       if (id === ADMIN_ID && pw === ADMIN_PW) {
-        sessionStorage.setItem("hk_admin_auth", "1");
-        document.getElementById("adminLoginScreen").style.display = "none";
-        document.getElementById("adminDashboard").classList.add("show");
+        localStorage.setItem(AUTH_KEY, "1");
+        document.getElementById("loginError").style.display = "none";
+        showDashboard();
       } else {
         document.getElementById("loginError").style.display = "block";
       }
     }
 
     function logoutAdmin() {
-      sessionStorage.removeItem("hk_admin_auth");
+      localStorage.removeItem(AUTH_KEY);
       document.getElementById("adminDashboard").classList.remove("show");
       document.getElementById("adminLoginScreen").style.display = "flex";
     }
 
-    if (sessionStorage.getItem("hk_admin_auth") === "1") {
-      document.getElementById("adminLoginScreen").style.display = "none";
-      document.getElementById("adminDashboard").classList.add("show");
+    if (localStorage.getItem(AUTH_KEY) === "1") {
+      showDashboard();
     }
 
     function switchAdminTab(tab) {
@@ -298,6 +336,43 @@
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById("adminTab" + cap).style.display = (t === tab) ? "block" : "none";
         document.getElementById("tabBtn" + cap).classList.toggle("active", t === tab);
+      });
+    }
+
+    function renderAdminCarousel() {
+      const slides = SLIDERS.length ? SLIDERS : DEFAULT_CAROUSEL_SLIDES;
+      const track = document.getElementById("adminCarouselTrack");
+      const dots = document.getElementById("adminCarouselDots");
+      if (!track || !dots) return;
+
+      track.innerHTML = slides.map(s => `
+        <div class="admin-carousel-slide">
+          <img src="${s.image || HERO_IMAGE}" alt="${s.title || 'hk interio'}" />
+          <div class="admin-carousel-caption">
+            <b>${s.title || "hk interio"}</b>
+            <span>${s.desc || ""}</span>
+          </div>
+        </div>
+      `).join("");
+
+      dots.innerHTML = slides.map((_, i) => `
+        <button type="button" class="admin-carousel-dot ${i === carouselIdx ? 'active' : ''}" onclick="goCarousel(${i})"></button>
+      `).join("");
+
+      goCarousel(Math.min(carouselIdx, slides.length - 1));
+      if (carouselTimer) clearInterval(carouselTimer);
+      if (slides.length > 1) {
+        carouselTimer = setInterval(() => goCarousel((carouselIdx + 1) % slides.length), 3600);
+      }
+    }
+
+    function goCarousel(i) {
+      const slides = SLIDERS.length ? SLIDERS : DEFAULT_CAROUSEL_SLIDES;
+      carouselIdx = ((i % slides.length) + slides.length) % slides.length;
+      const track = document.getElementById("adminCarouselTrack");
+      if (track) track.style.transform = `translateX(-${carouselIdx * 100}%)`;
+      document.querySelectorAll(".admin-carousel-dot").forEach((d, idx) => {
+        d.classList.toggle("active", idx === carouselIdx);
       });
     }
 
@@ -311,6 +386,7 @@
       const val = snap.val();
       SLIDERS = val ? Object.keys(val).map(key => ({ id: key, ...val[key] })) : [];
       renderAdminSliders();
+      renderAdminCarousel();
     });
 
     db.ref("leads").on("value", (snap) => {
@@ -414,7 +490,7 @@
       const payload = { category, name, brand, price, details, functions };
       if (uploadedBase64) payload.image = uploadedBase64;
       if (editId) db.ref("products/" + editId).update(payload).then(() => { showToast("Product Updated!"); resetProdForm(); });
-      else { payload.image = payload.image || "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80"; db.ref("products").push(payload).then(() => { showToast("Product Added!"); resetProdForm(); }); }
+      else { payload.image = payload.image || HERO_IMAGE; db.ref("products").push(payload).then(() => { showToast("Product Added!"); resetProdForm(); }); }
     }
 
     function editProduct(id) {
