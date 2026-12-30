@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>hk interio – Admin Panel</title>
+
+  <link rel="manifest" href="./admin-manifest.json">
+  <meta name="theme-color" content="#1E272E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="./Screenshot_20261230_162432_Gallery.jpg">
+  <link rel="icon" type="image/jpeg" href="./Screenshot_20261230_162432_Gallery.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700;1,800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <style>
+    :root { --primary: #FFA700; --dark: #1E272E; --bg: #F1F3F6; --red: #E53935; --muted: #666666; --border: #E0E0E0; --shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: #212121; }
+
+    .admin-login-screen {
+      min-height: 100vh; background: var(--primary);
+      display: flex; align-items: center; justify-content: center; padding: 20px; position: relative; overflow: hidden;
+    }
+    .admin-login-screen::before {
+      content: "hk interio"; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-style: italic; font-weight: 800; font-size: 76px;
+      color: rgba(30, 39, 46, 0.09); transform: rotate(-18deg); pointer-events: none; user-select: none;
+    }
+    .login-card { position: relative; z-index: 1; background: #FFFFFF; width: 100%; max-width: 390px; border-radius: 22px; padding: 32px 24px 26px; text-align: center; box-shadow: 0 18px 45px rgba(0,0,0,0.28); }
+    .login-logo-circle { width: 82px; height: 82px; border-radius: 50%; background: #1E272E; color: #FFA700; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 800; border: 4px solid #FFA700; }
+    .login-sub-brand { font-size: 13px; font-weight: 700; color: #8B5A00; margin-bottom: 4px; }
+    .login-card h1 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 800; font-size: 34px; color: #1E272E; margin-bottom: 20px; }
+    .login-field { text-align: left; margin-bottom: 15px; }
+    .login-field label { display: block; font-size: 13px; font-weight: 700; color: #1E272E; margin-bottom: 6px; }
+    .pw-wrap { position: relative; }
+    .login-field input { width: 100%; padding: 13px 14px; border: 1.5px solid #D8D8D8; border-radius: 10px; font-size: 15px; outline: none; font-family: inherit; }
+    .pw-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); border: none; background: transparent; font-size: 17px; color: #555; cursor: pointer; }
+    .login-submit-btn { width: 100%; padding: 14px; border: none; border-radius: 10px; background: #1E272E; color: #FFA700; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 6px; }
+    .back-site-link { display: inline-block; margin-top: 18px; color: #1E272E; font-size: 14px; font-weight: 700; text-decoration: none; }
+    .login-error { color: var(--red); font-size: 13px; font-weight: 600; margin-top: 10px; display: none; }
+
+    .admin-dashboard { display: none; min-height: 100vh; flex-direction: column; }
+    .admin-dashboard.show { display: flex; }
+    .admin-topbar { background: #1E272E; color: #FFA700; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .admin-topbar h2 { font-size: 16px; font-weight: 800; }
+    .admin-install-btn {
+      display: none; align-items: center; gap: 6px;
+      background: #FFA700; color: #1E272E; border: none;
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .admin-tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: #FFFFFF; border-bottom: 1px solid var(--border); }
+    .admin-tab { padding: 12px 4px; text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer; }
+    .admin-tab.active { color: #1E272E; border-bottom-color: #FFA700; }
+    .admin-body { flex: 1; padding: 14px; max-width: 900px; width: 100%; margin: 0 auto; }
+    .admin-card { background: #FFFFFF; border-radius: 12px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .admin-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 12px; color: #1E272E; }
+    .admin-input, .admin-select, .admin-textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-size: 14px; margin-bottom: 10px; font-family: inherit; outline: none; }
+    .admin-textarea { min-height: 78px; resize: vertical; }
+    .admin-prod-item { display: flex; gap: 10px; padding: 10px; border: 1px solid #EAEAEA; border-radius: 10px; margin-bottom: 10px; align-items: center; }
+    .admin-prod-item img { width: 58px; height: 58px; object-fit: cover; border-radius: 6px; }
+    .admin-prod-meta { flex: 1; min-width: 0; }
+    .admin-prod-meta b { font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-prod-meta span { font-size: 12px; color: var(--muted); }
+    .plain-action-btn { background: transparent; border: none; padding: 4px 6px; font-size: 13px; font-weight: 700; color: #1E272E; cursor: pointer; }
+    .plain-action-btn:hover { text-decoration: underline; }
+    .lead-card { border: 1px solid #EAEAEA; border-left: 4px solid #FFA700; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #FFFDF8; }
+    .lead-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .lead-meta { font-size: 12px; color: #555; margin-bottom: 6px; }
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .theme-option { padding: 16px; border-radius: 12px; color: #FFF; font-weight: 800; font-size: 14px; text-align: center; cursor: pointer; }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1E272E; color: #FFF; padding: 10px 18px; border-radius: 25px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 3000; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div class="admin-login-screen" id="adminLoginScreen">
+    <div class="login-card">
+      <div class="login-logo-circle">hk</div>
+      <div class="login-sub-brand">hk interio Saharsa</div>
+      <h1>Admin Login</h1>
+      <div class="login-field">
+        <label>Admin ID</label>
+        <input type="text" id="adminIdInput" placeholder="Enter Admin ID" />
+      </div>
+      <div class="login-field">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="adminPwInput" placeholder="Enter Password" />
+          <button type="button" class="pw-toggle" onclick="toggleAdminPw()"><i class="fa-regular fa-eye" id="pwEyeIcon"></i></button>
+        </div>
+      </div>
+      <button class="login-submit-btn" onclick="handleAdminSignIn()">Sign In</button>
+      <div class="login-error" id="loginError">Invalid Admin ID or Password!</div>
+      <a class="back-site-link" href="./index.html">← Back to website</a>
+    </div>
+  </div>
+
+  <div class="admin-dashboard" id="adminDashboard">
+    <div class="admin-topbar">
+      <h2><i class="fa-solid fa-gauge"></i> hk interio Admin</h2>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="admin-install-btn" id="adminInstallBtn" type="button" onclick="installAdminApp()">
+          <i class="fa-solid fa-download"></i> Install
+        </button>
+        <a href="./index.html" style="color:#FFF;font-size:12px;font-weight:700;text-decoration:none;">View Site</a>
+        <button class="plain-action-btn" style="color:#FFA700;" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <div class="admin-tab active" id="tabBtnProducts" onclick="switchAdminTab('products')">Products</div>
+      <div class="admin-tab" id="tabBtnSlider" onclick="switchAdminTab('slider')">Slider Photo</div>
+      <div class="admin-tab" id="tabBtnLeads" onclick="switchAdminTab('leads')">Leads (<span id="leadsCount">0</span>)</div>
+      <div class="admin-tab" id="tabBtnThemes" onclick="switchAdminTab('themes')">Themes</div>
+    </div>
+
+    <div class="admin-body">
+      <div id="adminTabProducts">
+        <div class="admin-card">
+          <h3 id="formHeading">Add New Product</h3>
+          <input type="hidden" id="editProdId" value="" />
+          <select id="pCat" class="admin-select">
+            <option value="Beds">Beds</option>
+            <option value="Sofa">Sofa</option>
+            <option value="Dining">Dining</option>
+            <option value="Wardrobe">Wardrobe</option>
+            <option value="Dressing table">Dressing table</option>
+            <option value="Decor">Decor</option>
+          </select>
+          <input type="text" id="pName" class="admin-input" placeholder="Product Name" />
+          <input type="text" id="pBrand" class="admin-input" placeholder="Product Brand (e.g. hk interio)" />
+          <input type="number" id="pPrice" class="admin-input" placeholder="Original Price (₹)" />
+          <textarea id="pDetails" class="admin-textarea" placeholder="Product Details"></textarea>
+          <textarea id="pFunctions" class="admin-textarea" placeholder="Functions & Features"></textarea>
+          <label style="font-size:12px;font-weight:700;display:block;margin-bottom:5px;">Product Image</label>
+          <input type="file" id="pImageFile" accept="image/*" class="admin-input" onchange="previewUploadImage(event)" />
+          <img id="pImagePreview" src="" style="width:80px;height:80px;object-fit:cover;border-radius:8px;display:none;margin-bottom:10px;" />
+          <button class="login-submit-btn" style="margin-top:0" id="saveProdBtn" onclick="saveProduct()">Save Product to Firebase</button>
+          <button class="plain-action-btn" id="cancelEditBtn" style="display:none;width:100%;margin-top:8px;" onclick="resetProdForm()">Cancel Edit</button>
+        </div>
+
+        <div class="admin-card">
+          <h3>Existing Products</h3>
+          <div id="adminProductList">Loading...</div>
+        </div>
+      </div>
+
+      <div id="adminTabSlider" style="display:none;">
+        <div class="admin-card">
+          <h3>Off to Customers (Global Discount %)</h3>
+          <input type="number" id="discountPercentInput" class="admin-input" min="0" max="90" placeholder="Enter Discount % (e.g. 10)" />
+          <button class="login-submit-btn" style="margin-top:0" onclick="saveDiscountPercent()">Save Discount %</button>
+        </div>
+
+        <div class="admin-card">
+          <h3>Add Slider Photo (<span id="sliderCountLabel">0</span>/3)</h3>
+          <input type="text" id="sTag" class="admin-input" placeholder="Badge Text" />
+          <input type="text" id="sTitle" class="admin-input" placeholder="Slide Title" />
+          <input type="text" id="sDesc" class="admin-input" placeholder="Short Subtitle" />
+          <select id="sCategory" class="admin-select">
+            <option value="All">Button opens: All</option>
+            <option value="Beds">Button opens: Beds</option>
+            <option value="Sofa">Button opens: Sofa</option>
+            <option value="Dining">Button opens: Dining</option>
+            <option value="Wardrobe">Button opens: Wardrobe</option>
+            <option value="Dressing table">Button opens: Dressing table</option>
+            <option value="Decor">Button opens: Decor</option>
+          </select>
+          <input type="file" id="sImageFile" accept="image/*" class="admin-input" onchange="previewSliderImage(event)" />
+          <img id="sImagePreview" src="" style="width:120px;height:70px;object-fit:cover;border-radius:8px;display:none;margin-bottom:10px;" />
+          <button class="login-submit-btn" style="margin-top:0" onclick="saveSliderPhoto()">Save Slider Photo</button>
+        </div>
+
+        <div class="admin-card">
+          <h3>Uploaded Slider Photos</h3>
+          <div id="adminSliderList">Loading...</div>
+        </div>
+      </div>
+
+      <div id="adminTabLeads" style="display:none;">
+        <div class="admin-card">
+          <h3>Discount Popup Leads</h3>
+          <div id="adminLeadsList">No leads yet.</div>
+        </div>
+      </div>
+
+      <div id="adminTabThemes" style="display:none;">
+        <div class="admin-card">
+          <h3>Select Website Theme</h3>
+          <div class="theme-grid">
+            <div class="theme-option" style="background:#FFA700;color:#1E272E;" onclick="applyAndSaveTheme('yellow')">Amber Yellow</div>
+            <div class="theme-option" style="background:#8B0000;" onclick="applyAndSaveTheme('crimson')">Royal Crimson</div>
+            <div class="theme-option" style="background:#0F766E;" onclick="applyAndSaveTheme('emerald')">Emerald Green</div>
+            <div class="theme-option" style="background:#1D4ED8;" onclick="applyAndSaveTheme('blue')">Flipkart Blue</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Done!</div>
+
+  <script>
+    let adminInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      adminInstallPrompt = e;
+      const btn = document.getElementById("adminInstallBtn");
+      if (btn) btn.style.display = "inline-flex";
+    });
+    window.addEventListener("appinstalled", () => {
+      adminInstallPrompt = null;
+      const btn = document.getElementById("adminInstallBtn");
+      if (btn) btn.style.display = "none";
+      showToast("hk interio Admin install ho gaya!");
+    });
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./admin-sw.js", { scope: "./" }).catch(() => {});
+      });
+    }
+    async function installAdminApp() {
+      if (!adminInstallPrompt) return;
+      adminInstallPrompt.prompt();
+      await adminInstallPrompt.userChoice;
+      adminInstallPrompt = null;
+    }
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCNdeDRPRDO_Lp79-WumqJCxRV-jQq9uC0",
+      authDomain: "abhinav-83619.firebaseapp.com",
+      databaseURL: "https://abhinav-83619-default-rtdb.firebaseio.com",
+      projectId: "abhinav-83619",
+      storageBucket: "abhinav-83619.firebasestorage.app",
+      messagingSenderId: "548634273548",
+      appId: "1:548634273548:web:27e2305361c059dbffcb29",
+      measurementId: "G-7LWH41NCXV"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const ADMIN_ID = "HK interio shop";
+    const ADMIN_PW = "Harish Kumar HK";
+
+    let PRODUCTS = [], SLIDERS = [], LEADS = [], globalDiscountPercent = 10;
+    let uploadedBase64 = "", sliderBase64 = "";
+
+    const formatINR = (num) => "₹" + Number(num || 0).toLocaleString("en-IN");
+    const getDiscountedPrice = (origPrice) => globalDiscountPercent > 0 ? Math.round(Number(origPrice || 0) * (1 - globalDiscountPercent / 100)) : Number(origPrice || 0);
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function toggleAdminPw() {
+      const inp = document.getElementById("adminPwInput");
+      const icon = document.getElementById("pwEyeIcon");
+      if (inp.type === "password") { inp.type = "text"; icon.className = "fa-regular fa-eye-slash"; }
+      else { inp.type = "password"; icon.className = "fa-regular fa-eye"; }
+    }
+
+    function handleAdminSignIn() {
+      const id = document.getElementById("adminIdInput").value.trim();
+      const pw = document.getElementById("adminPwInput").value.trim();
+      if (id === ADMIN_ID && pw === ADMIN_PW) {
+        sessionStorage.setItem("hk_admin_auth", "1");
+        document.getElementById("adminLoginScreen").style.display = "none";
+        document.getElementById("adminDashboard").classList.add("show");
+      } else {
+        document.getElementById("loginError").style.display = "block";
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem("hk_admin_auth");
+      document.getElementById("adminDashboard").classList.remove("show");
+      document.getElementById("adminLoginScreen").style.display = "flex";
+    }
+
+    if (sessionStorage.getItem("hk_admin_auth") === "1") {
+      document.getElementById("adminLoginScreen").style.display = "none";
+      document.getElementById("adminDashboard").classList.add("show");
+    }
+
+    function switchAdminTab(tab) {
+      ["products", "slider", "leads", "themes"].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("adminTab" + cap).style.display = (t === tab) ? "block" : "none";
+        document.getElementById("tabBtn" + cap).classList.toggle("active", t === tab);
+      });
+    }
+
+    db.ref("products").on("value", (snap) => {
+      const val = snap.val();
+      PRODUCTS = val ? Object.keys(val).map(key => ({ id: key, ...val[key] })) : [];
+      renderAdminProducts();
+    });
+
+    db.ref("slider").on("value", (snap) => {
+      const val = snap.val();
+      SLIDERS = val ? Object.keys(val).map(key => ({ id: key, ...val[key] })) : [];
+      renderAdminSliders();
+    });
+
+    db.ref("leads").on("value", (snap) => {
+      const val = snap.val();
+      LEADS = val ? Object.keys(val).map(key => ({ id: key, ...val[key] })).reverse() : [];
+      document.getElementById("leadsCount").textContent = LEADS.length;
+      renderAdminLeads();
+    });
+
+    db.ref("settings/discountPercent").on("value", (snap) => {
+      const val = snap.val();
+      globalDiscountPercent = (val !== null && val !== undefined && !isNaN(Number(val))) ? Number(val) : 10;
+      document.getElementById("discountPercentInput").value = globalDiscountPercent;
+      renderAdminProducts();
+    });
+
+    function saveDiscountPercent() {
+      const raw = Number(document.getElementById("discountPercentInput").value);
+      if (isNaN(raw) || raw < 0 || raw > 90) { showToast("0 se 90 ke beech number dalein!"); return; }
+      db.ref("settings/discountPercent").set(raw).then(() => showToast(`Discount ${raw}% set ho gaya!`));
+    }
+
+    function previewUploadImage(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, 550 / img.width);
+          canvas.width = img.width * scale; canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedBase64 = canvas.toDataURL("image/jpeg", 0.72);
+          const prev = document.getElementById("pImagePreview");
+          prev.src = uploadedBase64; prev.style.display = "block";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewSliderImage(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, 800 / img.width);
+          canvas.width = img.width * scale; canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          sliderBase64 = canvas.toDataURL("image/jpeg", 0.75);
+          const prev = document.getElementById("sImagePreview");
+          prev.src = sliderBase64; prev.style.display = "block";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveSliderPhoto() {
+      if (SLIDERS.length >= 3) { showToast("Maximum 3 slider photos allowed!"); return; }
+      if (!sliderBase64) { showToast("Please select a slider photo!"); return; }
+      db.ref("slider").push({
+        tag: document.getElementById("sTag").value.trim() || "Special Offer",
+        title: document.getElementById("sTitle").value.trim() || "hk interio",
+        desc: document.getElementById("sDesc").value.trim() || "",
+        category: document.getElementById("sCategory").value,
+        image: sliderBase64
+      }).then(() => {
+        showToast("Slider photo added!");
+        document.getElementById("sTag").value = ""; document.getElementById("sTitle").value = "";
+        document.getElementById("sDesc").value = ""; document.getElementById("sImageFile").value = "";
+        document.getElementById("sImagePreview").style.display = "none"; sliderBase64 = "";
+      });
+    }
+
+    function deleteSliderPhoto(id) { if (confirm("Delete this slider photo?")) db.ref("slider/" + id).remove(); }
+
+    function renderAdminSliders() {
+      document.getElementById("sliderCountLabel").textContent = SLIDERS.length;
+      const wrap = document.getElementById("adminSliderList");
+      wrap.innerHTML = SLIDERS.length ? SLIDERS.map(s => `
+        <div class="admin-prod-item">
+          <img src="${s.image}" alt="" />
+          <div class="admin-prod-meta"><b>${s.title || "Slider Photo"}</b><span>${s.tag || ""} • ${s.category || "All"}</span></div>
+          <button class="plain-action-btn" onclick="deleteSliderPhoto('${s.id}')">Delete</button>
+        </div>
+      `).join("") : "<p style='color:#777;font-size:13px;'>Koi slider photo uploaded nahi hai.</p>";
+    }
+
+    function saveProduct() {
+      const editId = document.getElementById("editProdId").value;
+      const category = document.getElementById("pCat").value;
+      const name = document.getElementById("pName").value.trim();
+      const brand = document.getElementById("pBrand").value.trim() || "hk interio";
+      const price = Number(document.getElementById("pPrice").value);
+      const details = document.getElementById("pDetails").value.trim();
+      const functions = document.getElementById("pFunctions").value.trim();
+      if (!name || !price) { showToast("Enter Product Name & Price"); return; }
+      const payload = { category, name, brand, price, details, functions };
+      if (uploadedBase64) payload.image = uploadedBase64;
+      if (editId) db.ref("products/" + editId).update(payload).then(() => { showToast("Product Updated!"); resetProdForm(); });
+      else { payload.image = payload.image || "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80"; db.ref("products").push(payload).then(() => { showToast("Product Added!"); resetProdForm(); }); }
+    }
+
+    function editProduct(id) {
+      const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+      document.getElementById("editProdId").value = p.id; document.getElementById("pCat").value = p.category;
+      document.getElementById("pName").value = p.name; document.getElementById("pBrand").value = p.brand || "";
+      document.getElementById("pPrice").value = p.price; document.getElementById("pDetails").value = p.details || "";
+      document.getElementById("pFunctions").value = p.functions || ""; uploadedBase64 = "";
+      document.getElementById("pImagePreview").src = p.image; document.getElementById("pImagePreview").style.display = "block";
+      document.getElementById("formHeading").textContent = "Edit Product"; document.getElementById("saveProdBtn").textContent = "Update Product";
+      document.getElementById("cancelEditBtn").style.display = "block"; window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteProduct(id) { if (confirm("Delete this product?")) db.ref("products/" + id).remove(); }
+
+    function resetProdForm() {
+      document.getElementById("editProdId").value = ""; document.getElementById("pName").value = "";
+      document.getElementById("pBrand").value = ""; document.getElementById("pPrice").value = "";
+      document.getElementById("pDetails").value = ""; document.getElementById("pFunctions").value = "";
+      document.getElementById("pImageFile").value = ""; document.getElementById("pImagePreview").style.display = "none";
+      uploadedBase64 = ""; document.getElementById("formHeading").textContent = "Add New Product";
+      document.getElementById("saveProdBtn").textContent = "Save Product to Firebase"; document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    function renderAdminProducts() {
+      const wrap = document.getElementById("adminProductList");
+      wrap.innerHTML = PRODUCTS.length ? PRODUCTS.map(p => `
+        <div class="admin-prod-item">
+          <img src="${p.image}" alt="" />
+          <div class="admin-prod-meta"><b>${p.name}</b><span>${p.category} • ${formatINR(getDiscountedPrice(p.price))}</span></div>
+          <div><button class="plain-action-btn" onclick="editProduct('${p.id}')">Edit</button><button class="plain-action-btn" onclick="deleteProduct('${p.id}')">Delete</button></div>
+        </div>
+      `).join("") : "<p style='color:#777;font-size:13px;'>Koi product nahi hai.</p>";
+    }
+
+    function renderAdminLeads() {
+      const wrap = document.getElementById("adminLeadsList");
+      wrap.innerHTML = LEADS.length ? LEADS.map(l => `
+        <div class="lead-card">
+          <div class="lead-top"><span>${l.name}</span><span>${l.category}</span></div>
+          <div class="lead-meta"><i class="fa-solid fa-phone"></i> ${l.phone} • <i class="fa-regular fa-clock"></i> ${l.date} ${l.time}</div>
+          <div><a href="tel:+91${l.phone}" class="plain-action-btn" style="text-decoration:none;">Call</a><a href="https://wa.me/91${l.phone}" target="_blank" class="plain-action-btn" style="text-decoration:none;">WhatsApp</a><button class="plain-action-btn" onclick="db.ref('leads/${l.id}').remove()">Delete</button></div>
+        </div>
+      `).join("") : "<p style='color:#777;font-size:13px;'>Abhi koi lead nahi aayi hai.</p>";
+    }
+
+    function applyAndSaveTheme(themeName) { db.ref("settings/theme").set(themeName).then(() => showToast("Theme updated!")); }
+  </script>
+</body>
+</html>
