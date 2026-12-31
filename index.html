@@ -355,9 +355,9 @@
           <li><a href="#contactSection">Contact Us</a></li>
         </ul>
       </div>
-      <div class="footer-col">
+      <div class="footer-col" id="footerCategoriesCol">
         <h4>Categories</h4>
-        <ul>
+        <ul id="footerCategoryList">
           <li><a onclick="filterByCategory('Beds')">Beds</a></li>
           <li><a onclick="filterByCategory('Sofa')">Sofa</a></li>
           <li><a onclick="filterByCategory('Dining')">Dining</a></li>
@@ -445,12 +445,6 @@
       <input type="tel" id="leadPhone" class="popup-input" placeholder="Mobile Number (10 digits)" maxlength="10" />
       <select id="leadCategory" class="popup-input">
         <option value="">Select category of Furniture</option>
-        <option value="Beds">Beds</option>
-        <option value="Sofa">Sofa</option>
-        <option value="Dining">Dining</option>
-        <option value="Wardrobe">Wardrobe</option>
-        <option value="Dressing table">Dressing table</option>
-        <option value="Decor">Decor</option>
       </select>
       <button class="shine-btn" id="popupSubmitBtn" onclick="submitLead()">Get 10% discount</button>
     </div>
@@ -488,7 +482,7 @@
     const db = firebase.database();
 
     const WHATSAPP_NUMBER = "919709555394";
-    const CATEGORIES = [
+    const BASE_CATEGORIES = [
       { id: "All", name: "All", icon: "fa-border-all" },
       { id: "Beds", name: "Beds", icon: "fa-bed" },
       { id: "Sofa", name: "Sofa", icon: "fa-couch" },
@@ -497,7 +491,18 @@
       { id: "Dressing table", name: "Dressing table", icon: "fa-wand-magic-sparkles" },
       { id: "Decor", name: "Decor", icon: "fa-lamp" }
     ];
-    const ROW_ORDER = ["Beds", "Sofa", "Dining", "Wardrobe", "Dressing table", "Decor"];
+    const BASE_ROW_ORDER = ["Beds", "Sofa", "Dining", "Wardrobe", "Dressing table", "Decor"];
+
+    const ICON_HINTS = [
+      { match: /bed|mattress/i, icon: "fa-bed" },
+      { match: /sofa|couch|settee/i, icon: "fa-couch" },
+      { match: /dining|table|chair/i, icon: "fa-utensils" },
+      { match: /wardrobe|almirah|cupboard|closet/i, icon: "fa-door-closed" },
+      { match: /dress|mirror|vanity/i, icon: "fa-wand-magic-sparkles" },
+      { match: /decor|lamp|light|clock/i, icon: "fa-lamp" },
+      { match: /office|desk|study/i, icon: "fa-briefcase" },
+      { match: /tv|cabinet|rack|shelf/i, icon: "fa-tv" }
+    ];
 
     const DEFAULT_SLIDES = [
       { id: "def_s1", tag: "Grand Sale", title: "Luxury Sofas Up to 50% Off", desc: "Teak wood frames & premium velvet finish.", category: "Sofa", image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80" },
@@ -516,6 +521,9 @@
 
     let PRODUCTS = [];
     let SLIDERS = [];
+    let ADMIN_CATEGORIES = [];
+    let CATEGORIES = [...BASE_CATEGORIES];
+    let ROW_ORDER = [...BASE_ROW_ORDER];
     let globalDiscountPercent = 10;
     let currentPdpId = null;
     let activeCategory = "All";
@@ -530,6 +538,80 @@
       const p = Number(origPrice || 0);
       return globalDiscountPercent > 0 ? Math.round(p * (1 - globalDiscountPercent / 100)) : p;
     };
+
+    function getCategoryIcon(name) {
+      const hit = ICON_HINTS.find(h => h.match.test(name));
+      return hit ? hit.icon : "fa-tag";
+    }
+
+    function normalizeCategory(raw) {
+      return String(raw || "").trim().replace(/\s+/g, " ");
+    }
+
+    function rebuildCategories() {
+      const seen = new Map();
+      BASE_CATEGORIES.forEach(c => seen.set(c.id.toLowerCase(), { ...c }));
+
+      const extraNames = [];
+      ADMIN_CATEGORIES.forEach(c => {
+        const clean = normalizeCategory(typeof c === "string" ? c : (c && (c.name || c.id)));
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (!seen.has(key)) {
+          seen.set(key, { id: clean, name: clean, icon: (c && c.icon) || getCategoryIcon(clean) });
+          extraNames.push(clean);
+        }
+      });
+
+      PRODUCTS.forEach(p => {
+        const clean = normalizeCategory(p.category);
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (!seen.has(key)) {
+          seen.set(key, { id: clean, name: clean, icon: getCategoryIcon(clean) });
+          extraNames.push(clean);
+        }
+      });
+
+      CATEGORIES = Array.from(seen.values());
+
+      const rowSet = new Set(BASE_ROW_ORDER.map(x => x.toLowerCase()));
+      ROW_ORDER = [...BASE_ROW_ORDER];
+      CATEGORIES.forEach(c => {
+        if (c.id === "All") return;
+        const k = c.id.toLowerCase();
+        if (!rowSet.has(k)) {
+          rowSet.add(k);
+          ROW_ORDER.push(c.id);
+        }
+      });
+
+      // Keep activeCategory valid if renamed/removed
+      if (activeCategory !== "All" && !CATEGORIES.some(c => c.id.toLowerCase() === activeCategory.toLowerCase())) {
+        activeCategory = "All";
+      }
+
+      renderCategories();
+      renderFooterCategories();
+      renderLeadCategorySelect();
+    }
+
+    function renderFooterCategories() {
+      const ul = document.getElementById("footerCategoryList");
+      if (!ul) return;
+      const list = CATEGORIES.filter(c => c.id !== "All");
+      ul.innerHTML = list.map(c => `<li><a onclick="filterByCategory('${c.id.replace(/'/g, "\\'")}')">${c.name}</a></li>`).join("");
+    }
+
+    function renderLeadCategorySelect() {
+      const sel = document.getElementById("leadCategory");
+      if (!sel) return;
+      const prev = sel.value;
+      const opts = CATEGORIES.filter(c => c.id !== "All");
+      sel.innerHTML = `<option value="">Select category of Furniture</option>` +
+        opts.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+      if (prev && opts.some(c => c.id === prev)) sel.value = prev;
+    }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -565,8 +647,16 @@
     db.ref("products").on("value", (snap) => {
       const val = snap.val();
       PRODUCTS = val ? Object.keys(val).map(key => ({ id: key, ...val[key] })) : DEFAULT_PRODUCTS;
+      rebuildCategories();
       renderProducts();
       if (currentPdpId && document.getElementById("productPage").classList.contains("open")) openProductPage(currentPdpId);
+    });
+
+    db.ref("settings/categories").on("value", (snap) => {
+      const val = snap.val();
+      ADMIN_CATEGORIES = val ? (Array.isArray(val) ? val : Object.keys(val).map(k => val[k])) : [];
+      rebuildCategories();
+      renderProducts();
     });
 
     db.ref("slider").on("value", (snap) => {
@@ -597,7 +687,7 @@
             <span class="slide-tag">${s.tag || "Special Offer"}</span>
             <h2>${s.title || "hk interio"}</h2>
             <p>${s.desc || ""}</p>
-            <button class="slide-btn" onclick="filterByCategory('${s.category || "All"}')">Shop Now</button>
+            <button class="slide-btn" onclick="filterByCategory('${(s.category || "All").replace(/'/g, "\\'")}')">Shop Now</button>
           </div>
         </div>
       `).join("");
@@ -642,7 +732,7 @@
 
     function renderCategories() {
       document.getElementById("categoryStrip").innerHTML = CATEGORIES.map(cat => `
-        <div class="cat-item ${activeCategory === cat.id && !showWishlistOnly ? 'active' : ''}" onclick="filterByCategory('${cat.id}')">
+        <div class="cat-item ${activeCategory.toLowerCase() === cat.id.toLowerCase() && !showWishlistOnly ? 'active' : ''}" onclick="filterByCategory('${cat.id.replace(/'/g, "\\'")}')">
           <div class="cat-icon"><i class="fa-solid ${cat.icon}"></i></div>
           <div class="cat-name">${cat.name}</div>
         </div>
@@ -679,17 +769,19 @@
       const q = document.getElementById("searchInput").value.trim();
       if (activeCategory !== "All" || showWishlistOnly || q) { container.innerHTML = ""; return; }
       container.innerHTML = ROW_ORDER.map(catName => {
-        const items = PRODUCTS.filter(p => p.category === catName);
+        const items = PRODUCTS.filter(p => normalizeCategory(p.category).toLowerCase() === catName.toLowerCase());
         if (!items.length) return "";
-        return `<section><div class="section-header"><h3>${catName}</h3><button class="see-all-link" onclick="filterByCategory('${catName}')">View all</button></div><div class="horizontal-row">${items.map(cardHTML).join("")}</div></section>`;
+        const label = CATEGORIES.find(c => c.id.toLowerCase() === catName.toLowerCase())?.name || catName;
+        return `<section><div class="section-header"><h3>${label}</h3><button class="see-all-link" onclick="filterByCategory('${catName.replace(/'/g, "\\'")}')">View all</button></div><div class="horizontal-row">${items.map(cardHTML).join("")}</div></section>`;
       }).join("");
     }
 
     function renderProducts() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const list = PRODUCTS.filter(p => {
-        const mc = activeCategory === "All" || p.category === activeCategory;
-        const mq = !q || p.name.toLowerCase().includes(q) || (p.brand || "").toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const pCat = normalizeCategory(p.category).toLowerCase();
+        const mc = activeCategory === "All" || pCat === activeCategory.toLowerCase();
+        const mq = !q || p.name.toLowerCase().includes(q) || (p.brand || "").toLowerCase().includes(q) || pCat.includes(q);
         const mw = !showWishlistOnly || wishlist.includes(p.id);
         return mc && mq && mw;
       });
@@ -725,7 +817,7 @@
     }
 
     function closeProductPage() { currentPdpId = null; document.getElementById("productPage").classList.remove("open"); }
-    function filterByCategory(catId) { closeProductPage(); activeCategory = catId; showWishlistOnly = false; renderCategories(); renderProducts(); document.getElementById("sectionTitle").scrollIntoView({ behavior: "smooth" }); }
+    function filterByCategory(catId) { closeProductPage(); activeCategory = normalizeCategory(catId) || "All"; showWishlistOnly = false; renderCategories(); renderProducts(); document.getElementById("sectionTitle").scrollIntoView({ behavior: "smooth" }); }
     function handleSearch() { document.getElementById("clearSearchBtn").style.display = document.getElementById("searchInput").value ? "block" : "none"; renderProducts(); }
     function clearSearch() { document.getElementById("searchInput").value = ""; handleSearch(); }
     function toggleWishlist(e, id) { e.stopPropagation(); wishlist = wishlist.includes(id) ? wishlist.filter(w => w !== id) : [...wishlist, id]; localStorage.setItem("hk_wishlist", JSON.stringify(wishlist)); renderProducts(); }
@@ -777,7 +869,7 @@
       document.getElementById("secs").textContent = String(secs % 60).padStart(2, "0");
     }, 1000);
 
-    updateCartBadge(); updateDiscountTexts(); renderCategories(); renderSlider();
+    updateCartBadge(); updateDiscountTexts(); rebuildCategories(); renderSlider();
   </script>
 </body>
 </html>
