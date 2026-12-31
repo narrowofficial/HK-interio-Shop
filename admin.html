@@ -8,8 +8,8 @@
   <link rel="manifest" href="./admin-manifest.json">
   <meta name="theme-color" content="#1E272E">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="apple-touch-icon" href="./Screenshot_20261230_162432_Gallery.jpg">
-  <link rel="icon" type="image/jpeg" href="./Screenshot_20261230_162432_Gallery.jpg">
+  <link rel="apple-touch-icon" href="https://i.ibb.co/BHjJbpGP/Screenshot-20261231-085309-Gallery.jpg">
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/BHjJbpGP/Screenshot-20261231-085309-Gallery.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,8 +34,16 @@
       color: rgba(30, 39, 46, 0.09); transform: rotate(-18deg); pointer-events: none; user-select: none;
     }
     .login-card { position: relative; z-index: 1; background: #FFFFFF; width: 100%; max-width: 390px; border-radius: 22px; padding: 32px 24px 26px; text-align: center; box-shadow: 0 18px 45px rgba(0,0,0,0.28); }
-    .login-logo-circle { width: 82px; height: 82px; border-radius: 50%; background: #1E272E; color: #FFA700; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 800; border: 4px solid #FFA700; overflow: hidden; }
-    .login-logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .login-logo-circle {
+      width: 96px; height: 96px; border-radius: 50%; background: #1E272E;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+      border: 3px solid #1E272E; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+      padding: 0;
+    }
+    .login-logo-circle img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+      border-radius: 50%; display: block; transform: none;
+    }
     .login-sub-brand { font-size: 13px; font-weight: 700; color: #8B5A00; margin-bottom: 4px; }
     .login-card h1 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 800; font-size: 34px; color: #1E272E; margin-bottom: 20px; }
     .login-field { text-align: left; margin-bottom: 15px; }
@@ -64,6 +72,21 @@
     .admin-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 12px; color: #1E272E; }
     .admin-input, .admin-select, .admin-textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-size: 14px; margin-bottom: 10px; font-family: inherit; outline: none; }
     .admin-textarea { min-height: 78px; resize: vertical; }
+
+    /* New Category Box */
+    .new-cat-box {
+      display: none; gap: 8px; align-items: center;
+      margin-bottom: 10px; background: #FFF8E6; padding: 8px; border-radius: 8px; border: 1px dashed #FFA700;
+    }
+    .new-cat-box.show { display: flex; }
+    .new-cat-box .admin-input { margin-bottom: 0; flex: 1; background: #FFF; }
+    .new-cat-save-btn {
+      background: #1E272E; color: #FFA700; border: none; border-radius: 8px;
+      padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .new-cat-cancel-btn {
+      background: transparent; color: #666; border: none; padding: 8px; font-size: 16px; cursor: pointer;
+    }
 
     /* Full-bleed Admin Carousel Preview */
     .admin-carousel { position: relative; border-radius: 12px; overflow: hidden; background: #1E272E; height: 190px; margin-bottom: 12px; }
@@ -102,7 +125,7 @@
   <div class="admin-login-screen" id="adminLoginScreen">
     <div class="login-card">
       <div class="login-logo-circle">
-        <img src="./Screenshot_20261230_162432_Gallery.jpg" alt="hk interio" />
+        <img src="https://i.ibb.co/BHjJbpGP/Screenshot-20261231-085309-Gallery.jpg" alt="hk interio" />
       </div>
       <div class="login-sub-brand">hk interio Saharsa</div>
       <h1>Admin Login</h1>
@@ -152,14 +175,15 @@
         <div class="admin-card">
           <h3 id="formHeading">Add New Product</h3>
           <input type="hidden" id="editProdId" value="" />
-          <select id="pCat" class="admin-select">
-            <option value="Beds">Beds</option>
-            <option value="Sofa">Sofa</option>
-            <option value="Dining">Dining</option>
-            <option value="Wardrobe">Wardrobe</option>
-            <option value="Dressing table">Dressing table</option>
-            <option value="Decor">Decor</option>
-          </select>
+
+          <select id="pCat" class="admin-select" onchange="handleCategoryChange(this.value)"></select>
+
+          <div class="new-cat-box" id="newCatBox">
+            <input type="text" id="newCatInput" class="admin-input" placeholder="Enter new category name" />
+            <button type="button" class="new-cat-save-btn" onclick="saveNewCategory()">Save</button>
+            <button type="button" class="new-cat-cancel-btn" onclick="cancelNewCategory()" title="Cancel"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
           <input type="text" id="pName" class="admin-input" placeholder="Product Name" />
           <input type="text" id="pBrand" class="admin-input" placeholder="Product Brand (e.g. hk interio)" />
           <input type="number" id="pPrice" class="admin-input" placeholder="Original Price (₹)" />
@@ -190,15 +214,7 @@
           <input type="text" id="sTag" class="admin-input" placeholder="Badge Text" />
           <input type="text" id="sTitle" class="admin-input" placeholder="Slide Title" />
           <input type="text" id="sDesc" class="admin-input" placeholder="Short Subtitle" />
-          <select id="sCategory" class="admin-select">
-            <option value="All">Button opens: All</option>
-            <option value="Beds">Button opens: Beds</option>
-            <option value="Sofa">Button opens: Sofa</option>
-            <option value="Dining">Button opens: Dining</option>
-            <option value="Wardrobe">Button opens: Wardrobe</option>
-            <option value="Dressing table">Button opens: Dressing table</option>
-            <option value="Decor">Button opens: Decor</option>
-          </select>
+          <select id="sCategory" class="admin-select"></select>
           <input type="file" id="sImageFile" accept="image/*" class="admin-input" onchange="previewSliderImage(event)" />
           <img id="sImagePreview" src="" style="width:120px;height:70px;object-fit:cover;border-radius:8px;display:none;margin-bottom:10px;" />
           <button class="login-submit-btn" style="margin-top:0" onclick="saveSliderPhoto()">Save Slider Photo</button>
@@ -235,7 +251,13 @@
 
   <script>
     const AUTH_KEY = "hk_admin_auth_persistent";
+    const LOGO_IMAGE = "https://i.ibb.co/BHjJbpGP/Screenshot-20261231-085309-Gallery.jpg";
     const HERO_IMAGE = "./Screenshot_20261230_162432_Gallery.jpg";
+
+    const DEFAULT_CATEGORIES = ["Beds", "Sofa", "Dining", "Wardrobe", "Dressing table", "Decor"];
+    let CUSTOM_CATEGORIES = [];
+    let ALL_CATEGORIES = [...DEFAULT_CATEGORIES];
+    let lastSelectedCategory = DEFAULT_CATEGORIES[0];
 
     let adminInstallPrompt = null;
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -280,7 +302,7 @@
 
     const DEFAULT_CAROUSEL_SLIDES = [
       { image: HERO_IMAGE, title: "hk interio Saharsa", desc: "Full-bleed showroom showcase" },
-      { image: HERO_IMAGE, title: "Live Catalog Control", desc: "Products, offers & leads in one place" }
+      { image: LOGO_IMAGE, title: "Live Catalog Control", desc: "Products, offers & leads in one place" }
     ];
 
     let PRODUCTS = [], SLIDERS = [], LEADS = [], globalDiscountPercent = 10;
@@ -295,6 +317,84 @@
       t.textContent = msg; t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 2500);
     }
+
+    function renderCategoryDropdowns(selectedValue) {
+      const merged = [...DEFAULT_CATEGORIES];
+      CUSTOM_CATEGORIES.forEach(c => {
+        if (c && !merged.some(existing => existing.toLowerCase() === c.toLowerCase())) {
+          merged.push(c);
+        }
+      });
+      ALL_CATEGORIES = merged;
+
+      const pCat = document.getElementById("pCat");
+      const currentVal = selectedValue || (pCat.value && pCat.value !== "__ADD_NEW__" ? pCat.value : lastSelectedCategory);
+      pCat.innerHTML = ALL_CATEGORIES.map(cat => `<option value="${cat}">${cat}</option>`).join("")
+        + `<option value="__ADD_NEW__" style="font-weight:700;">+ Add New Category</option>`;
+      pCat.value = ALL_CATEGORIES.includes(currentVal) ? currentVal : ALL_CATEGORIES[0];
+      lastSelectedCategory = pCat.value;
+
+      const sCat = document.getElementById("sCategory");
+      if (sCat) {
+        const prevSCat = sCat.value || "All";
+        sCat.innerHTML = `<option value="All">Button opens: All</option>`
+          + ALL_CATEGORIES.map(cat => `<option value="${cat}">Button opens: ${cat}</option>`).join("");
+        sCat.value = (prevSCat === "All" || ALL_CATEGORIES.includes(prevSCat)) ? prevSCat : "All";
+      }
+    }
+
+    function handleCategoryChange(val) {
+      const box = document.getElementById("newCatBox");
+      const input = document.getElementById("newCatInput");
+      if (val === "__ADD_NEW__") {
+        box.classList.add("show");
+        input.value = "";
+        input.focus();
+      } else {
+        lastSelectedCategory = val;
+        box.classList.remove("show");
+      }
+    }
+
+    function cancelNewCategory() {
+      document.getElementById("newCatBox").classList.remove("show");
+      document.getElementById("pCat").value = lastSelectedCategory || DEFAULT_CATEGORIES[0];
+    }
+
+    function saveNewCategory() {
+      const input = document.getElementById("newCatInput");
+      const newName = input.value.trim();
+      if (!newName) {
+        showToast("Category name daalein!");
+        input.focus();
+        return;
+      }
+      const exists = ALL_CATEGORIES.find(c => c.toLowerCase() === newName.toLowerCase());
+      if (exists) {
+        document.getElementById("newCatBox").classList.remove("show");
+        document.getElementById("pCat").value = exists;
+        lastSelectedCategory = exists;
+        showToast(`"${exists}" pehle se exist karta hai!`);
+        return;
+      }
+      db.ref("categories").push(newName).then(() => {
+        document.getElementById("newCatBox").classList.remove("show");
+        input.value = "";
+        lastSelectedCategory = newName;
+        renderCategoryDropdowns(newName);
+        showToast(`Category "${newName}" added!`);
+      }).catch(() => {
+        showToast("Category save karne mein error aaya!");
+      });
+    }
+
+    renderCategoryDropdowns(DEFAULT_CATEGORIES[0]);
+
+    db.ref("categories").on("value", (snap) => {
+      const val = snap.val();
+      CUSTOM_CATEGORIES = val ? Object.values(val).filter(Boolean) : [];
+      renderCategoryDropdowns();
+    });
 
     function toggleAdminPw() {
       const inp = document.getElementById("adminPwInput");
@@ -481,6 +581,7 @@
     function saveProduct() {
       const editId = document.getElementById("editProdId").value;
       const category = document.getElementById("pCat").value;
+      if (category === "__ADD_NEW__") { showToast("Pehle new category save karein!"); return; }
       const name = document.getElementById("pName").value.trim();
       const brand = document.getElementById("pBrand").value.trim() || "hk interio";
       const price = Number(document.getElementById("pPrice").value);
@@ -495,7 +596,12 @@
 
     function editProduct(id) {
       const p = PRODUCTS.find(x => x.id === id); if (!p) return;
-      document.getElementById("editProdId").value = p.id; document.getElementById("pCat").value = p.category;
+      document.getElementById("editProdId").value = p.id;
+      if (p.category && !ALL_CATEGORIES.includes(p.category)) {
+        CUSTOM_CATEGORIES.push(p.category);
+      }
+      renderCategoryDropdowns(p.category);
+      document.getElementById("newCatBox").classList.remove("show");
       document.getElementById("pName").value = p.name; document.getElementById("pBrand").value = p.brand || "";
       document.getElementById("pPrice").value = p.price; document.getElementById("pDetails").value = p.details || "";
       document.getElementById("pFunctions").value = p.functions || ""; uploadedBase64 = "";
@@ -511,6 +617,7 @@
       document.getElementById("pBrand").value = ""; document.getElementById("pPrice").value = "";
       document.getElementById("pDetails").value = ""; document.getElementById("pFunctions").value = "";
       document.getElementById("pImageFile").value = ""; document.getElementById("pImagePreview").style.display = "none";
+      document.getElementById("newCatBox").classList.remove("show");
       uploadedBase64 = ""; document.getElementById("formHeading").textContent = "Add New Product";
       document.getElementById("saveProdBtn").textContent = "Save Product to Firebase"; document.getElementById("cancelEditBtn").style.display = "none";
     }
